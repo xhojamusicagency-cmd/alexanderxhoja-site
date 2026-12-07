@@ -137,7 +137,7 @@ export default function Lessons() {
             </h1>
             <div className="h-px w-20 bg-bronze mb-8" />
             <p className="font-serif text-[19px] sm:text-[21px] leading-[1.6] text-graphite max-w-xl mb-10">
-              A professional pianist and <span className="text-charcoal">Steinway Educator</span> — full-scholarship graduate of Berklee College of Music — offering personalized private piano instruction in Beverly Hills and across Los Angeles. A few new students are accepted each season.
+              A professional pianist and <span className="text-charcoal">Steinway Educator</span> — full-scholarship graduate of Berklee College of Music — offering personalized private piano instruction in Beverly Hills and across Los Angeles.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 sm:items-center">
               <a href="#book" className="inline-block text-center bg-bronze text-ivory font-sans text-[12px] tracking-label uppercase px-9 py-4 hover:bg-bronze-light transition-colors">
@@ -291,7 +291,7 @@ export default function Lessons() {
             ))}
           </div>
           <p className="font-serif text-graphite text-[18px] leading-[1.7] mt-10 text-center max-w-xl mx-auto">
-            Every lesson is 60 minutes, one-on-one, in your home. A standing weekly seat is how real progress happens — and there are only so many.
+            Every lesson is 60 minutes, one-on-one, in your home. A standing weekly seat is how real progress happens.
           </p>
           <div className="text-center mt-10">
             <a href="#book" className="inline-block bg-bronze text-ivory font-sans text-[12px] tracking-label uppercase px-9 py-4 hover:bg-bronze-light transition-colors">

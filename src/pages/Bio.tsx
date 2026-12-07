@@ -52,6 +52,10 @@ export default function Bio() {
             </p>
 
             <p className="mt-8">
+              He opened Berklee's commencement concert with a solo piano performance at Agganis Arena, in front of an audience of eight thousand.
+            </p>
+
+            <p className="mt-8">
               He has never lived inside a single style. Classical, jazz, pop — he moves between them the way a storyteller changes voice, listening less for a genre than for the truth in a song.
             </p>
 
@@ -108,6 +112,7 @@ export default function Bio() {
             {[
               'Steinway Educator — Steinway Piano Gallery Beverly Hills',
               'Bachelor of Music, Piano Performance — Berklee College of Music (Full-Scholarship Recipient)',
+              'Opened the Berklee College of Music Commencement Concert — Agganis Arena',
               'Most Valuable Player — Massachusetts Association of Jazz Education',
             ].map((honor) => (
               <li key={honor} className="grid grid-cols-[auto_1fr] gap-4 items-baseline">
