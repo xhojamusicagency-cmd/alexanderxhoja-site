@@ -3,7 +3,7 @@ import usePageTitle from '../hooks/usePageTitle';
 export default function Bio() {
   usePageTitle(
     'Biography',
-    'Alexander Xhoja — a Los Angeles pianist, composer, and improviser. Berklee College of Music, full scholarship. Classical, jazz, and beyond.'
+    'Alexander Xhoja — Steinway Educator, pianist, composer, and improviser. Bachelor of Music in Piano Performance, Berklee College of Music (full-scholarship recipient). Classical, jazz, and beyond.'
   );
 
   return (
@@ -48,7 +48,7 @@ export default function Bio() {
             </p>
 
             <p className="mt-8">
-              By middle school he was studying with Berklee piano professors — <span className="italic">Damon Carter</span>, <span className="italic">Max Haymer</span>, <span className="italic">Plamen Karadonev</span>, and <span className="italic">Yoko Miwa</span>. By eleven he was performing around Boston alongside seasoned musicians. As a high-school senior he was named Most Valuable Player by the <span className="italic">Massachusetts Association of Jazz Education</span>, and went on to Berklee College of Music on a full scholarship.
+              By middle school he was studying with Berklee piano professors — <span className="italic">Damon Carter</span>, <span className="italic">Max Haymer</span>, <span className="italic">Plamen Karadonev</span>, and <span className="italic">Yoko Miwa</span>. By eleven he was performing around Boston alongside seasoned musicians. As a high-school senior he was named Most Valuable Player by the <span className="italic">Massachusetts Association of Jazz Education</span>, and went on to Berklee College of Music as a full-scholarship recipient, earning his Bachelor of Music in Piano Performance.
             </p>
 
             <p className="mt-8">
@@ -84,7 +84,7 @@ export default function Bio() {
         <div className="max-w-2xl mx-auto px-6 lg:px-8">
           <article className="font-serif text-charcoal text-[20px] sm:text-[21px] leading-[1.8] space-y-8">
             <p>
-              His mission has held steady since he was five: to create, to inspire, and to tell his story through music. Today, based in Los Angeles, he performs as a soloist and writes his own music — and he teaches, privately, across greater Los Angeles, handing down what his father handed to him: not only how to play the notes, but how to mean them.
+              His mission has held steady since he was five: to create, to inspire, and to tell his story through music. Today, based in Los Angeles, he performs as a soloist and writes his own music — and he teaches, privately, in Beverly Hills and across Los Angeles, handing down what his father handed to him: not only how to play the notes, but how to mean them. He is a Steinway Educator, affiliated with Steinway Piano Gallery in Beverly Hills, where he also organizes recital opportunities for his students.
             </p>
 
             <p>
@@ -98,15 +98,16 @@ export default function Bio() {
         </div>
       </section>
 
-      {/* Honors */}
+      {/* Credentials */}
       <section className="py-24 md:py-32 bg-ivory">
         <div className="max-w-2xl mx-auto px-6 lg:px-8">
           <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-10 text-center">
-            Honors
+            Credentials
           </p>
           <ul className="space-y-5 font-serif text-charcoal/85 text-[18px] leading-[1.6]">
             {[
-              'Full Scholarship — Berklee College of Music',
+              'Steinway Educator — Steinway Piano Gallery Beverly Hills',
+              'Bachelor of Music, Piano Performance — Berklee College of Music (Full-Scholarship Recipient)',
               'Most Valuable Player — Massachusetts Association of Jazz Education',
             ].map((honor) => (
               <li key={honor} className="grid grid-cols-[auto_1fr] gap-4 items-baseline">

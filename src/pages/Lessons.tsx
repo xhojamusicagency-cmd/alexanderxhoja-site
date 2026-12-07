@@ -23,8 +23,8 @@ const transformations = [
 ];
 
 const credentials = [
-  { t: 'Bachelor of Music, Piano Performance', d: 'Berklee College of Music — full scholarship' },
-  { t: '"Most Valuable Player"', d: 'Massachusetts Association of Jazz Education' },
+  { t: 'Steinway Educator', d: 'Steinway Piano Gallery Beverly Hills' },
+  { t: 'Bachelor of Music, Piano Performance', d: 'Berklee College of Music — full-scholarship recipient' },
 ];
 
 const HEAR = [
@@ -34,7 +34,7 @@ const HEAR = [
   { title: 'Mambo Influenciado', context: 'Solo arrangement', youtubeId: 'K5Tq02Us8iM' },
 ];
 
-const areas = ['Encino', 'Tarzana', 'Sherman Oaks', 'Studio City', 'Woodland Hills', 'Toluca Lake', 'Calabasas', 'Agoura Hills', 'Hollywood Hills', 'Los Feliz', 'Beverly Hills', 'Bel-Air', 'Brentwood', 'Pacific Palisades', 'Hancock Park'];
+const areas = ['Beverly Hills', 'Bel-Air', 'Holmby Hills', 'West Hollywood', 'Brentwood', 'Westwood', 'Century City', 'Pacific Palisades', 'Hancock Park', 'Encino', 'Tarzana', 'Sherman Oaks', 'Studio City', 'Woodland Hills', 'Toluca Lake', 'Calabasas', 'Agoura Hills', 'Hollywood Hills', 'Los Feliz'];
 
 const packages = [
   { label: 'Single lesson', price: '$110', unit: 'per lesson', highlight: false },
@@ -42,10 +42,33 @@ const packages = [
   { label: '4-lesson bundle · best value', price: '$90', unit: 'per lesson', highlight: true },
 ];
 
+const FAQS = [
+  {
+    q: 'What ages and levels do you teach?',
+    a: 'All ages, from first-time beginners through advanced students preparing for auditions. Lessons are built around where a student is, not a fixed curriculum.',
+  },
+  {
+    q: 'Do you teach classical and jazz?',
+    a: 'Both, along with pop and contemporary styles — many students explore more than one once they are comfortable at the instrument.',
+  },
+  {
+    q: 'Where do lessons take place?',
+    a: 'In-home lessons in Beverly Hills and the surrounding Westside, with continued availability in the San Fernando Valley for existing students.',
+  },
+  {
+    q: 'What are the student recital opportunities?',
+    a: 'As a Steinway Educator, Alexander organizes student recitals at Steinway Piano Gallery in Beverly Hills, giving students a meaningful performance opportunity beyond the weekly lesson.',
+  },
+  {
+    q: 'How do I get started?',
+    a: 'Request a consultation below with a bit about your (or your child’s) experience and goals, and Alexander will follow up to arrange next steps.',
+  },
+];
+
 export default function Lessons() {
   usePageTitle(
-    'Private Piano Lessons in Encino, Tarzana & Sherman Oaks | Alexander Xhoja',
-    'Private piano lessons in Encino, Tarzana, Sherman Oaks, Studio City, and across the Westside with Alexander Xhoja, a Berklee full-scholarship graduate. In-home and in-studio — beginners, adult returners, and audition prep. From $90 per lesson.'
+    'Private Piano Lessons in Beverly Hills, Bel Air & Brentwood | Alexander Xhoja',
+    'Private piano lessons in Beverly Hills, Bel Air, Brentwood, West Hollywood, and across Los Angeles with Alexander Xhoja — a Steinway Educator and full-scholarship graduate of Berklee College of Music. In-home instruction for all ages and levels, with student recital opportunities at Steinway Piano Gallery Beverly Hills.'
   );
 
   const [status, setStatus] = useState<Status>('idle');
@@ -63,16 +86,24 @@ export default function Lessons() {
     const name = (fd.get('name') as string) || '';
     const phone = (fd.get('phone') as string) || '';
     const email = (fd.get('email') as string) || '';
-    const about = (fd.get('about') as string) || '';
+    const ageGroup = (fd.get('age_group') as string) || '';
+    const experience = (fd.get('experience') as string) || '';
+    const neighborhood = (fd.get('neighborhood') as string) || '';
+    const goals = (fd.get('goals') as string) || '';
+    const scheduling = (fd.get('scheduling') as string) || '';
 
     const subject = `Piano lesson inquiry — ${name}`;
     const body =
       `Hi Alexander,\n\n` +
-      `I'd like to set up piano lessons.\n\n` +
+      `I'd like to request a consultation about private piano lessons.\n\n` +
       `Name:  ${name}\n` +
       `Phone: ${phone}\n` +
-      `Email: ${email || 'not provided'}\n\n` +
-      `Who it's for & level:\n${about}\n\n` +
+      `Email: ${email || 'not provided'}\n` +
+      `Student age group: ${ageGroup || 'not provided'}\n` +
+      `Piano experience: ${experience || 'not provided'}\n` +
+      `Neighborhood / preferred location: ${neighborhood || 'not provided'}\n` +
+      `Scheduling preferences: ${scheduling || 'not provided'}\n\n` +
+      `Musical goals:\n${goals || 'not provided'}\n\n` +
       `— sent from pianowithalexander.com`;
 
     // Primary: deliver straight to the inbox (no "hit send" step for the visitor).
@@ -99,25 +130,25 @@ export default function Lessons() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-7">
             <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-7">
-              Private Piano Studio · Greater Los Angeles
+              Private Piano Studio · Beverly Hills &amp; Los Angeles
             </p>
-            <h1 className="font-display text-[56px] sm:text-[82px] leading-[0.93] tracking-[-0.02em] font-light text-charcoal mb-8">
-              Piano lessons<br />with Alexander.
+            <h1 className="font-display text-[48px] sm:text-[68px] leading-[0.98] tracking-[-0.02em] font-light text-charcoal mb-8">
+              Exceptional private piano<br />instruction in Beverly Hills.
             </h1>
             <div className="h-px w-20 bg-bronze mb-8" />
             <p className="font-serif text-[19px] sm:text-[21px] leading-[1.6] text-graphite max-w-xl mb-10">
-              A working concert pianist — Berklee-trained on a full scholarship. Now <span className="text-charcoal">Alexander Xhoja</span> brings it to your piano, one-on-one — real musicianship, all ages and levels, in your home across greater Los Angeles. A few new students each season.
+              A professional pianist and <span className="text-charcoal">Steinway Educator</span> — full-scholarship graduate of Berklee College of Music — offering personalized private piano instruction in Beverly Hills and across Los Angeles.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 sm:items-center">
               <a href="#book" className="inline-block text-center bg-bronze text-ivory font-sans text-[12px] tracking-label uppercase px-9 py-4 hover:bg-bronze-light transition-colors">
-                Book your first lesson
+                Request a Consultation
               </a>
               <a href="#listen" className="inline-block text-center font-sans text-[12px] tracking-label uppercase px-9 py-4 border border-charcoal/25 text-charcoal hover:border-bronze hover:text-bronze transition-colors">
                 Hear him play
               </a>
             </div>
             <p className="font-sans text-[12px] tracking-[0.06em] text-graphite/80 mt-6">
-              All ages &amp; levels · in your home, anywhere across greater LA
+              All ages &amp; levels · in your home, in Beverly Hills and across Los Angeles
             </p>
           </div>
           <div className="lg:col-span-5">
@@ -131,13 +162,15 @@ export default function Lessons() {
       {/* ===================== AREAS — high, so visitors see it fast ===================== */}
       <section className="bg-ivory-deep py-14 md:py-16 border-y border-rule">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 text-center">
-          <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-8">In-home lessons across greater Los Angeles</p>
+          <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-8">In-home lessons in Beverly Hills &amp; across Los Angeles</p>
           <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3 max-w-4xl mx-auto">
             {areas.map((a) => (
               <li key={a} className="font-display italic text-[20px] sm:text-[24px] text-charcoal">{a}</li>
             ))}
           </ul>
-          <p className="font-serif italic text-graphite text-[15px] mt-6">…and nearby — just ask.</p>
+          <p className="font-serif text-graphite text-[15px] mt-6 max-w-2xl mx-auto">
+            Primarily serving Beverly Hills, Bel Air, Holmby Hills, West Hollywood, Brentwood, Westwood, and Century City, with continued availability for existing students in the San Fernando Valley.
+          </p>
         </div>
       </section>
 
@@ -179,16 +212,31 @@ export default function Lessons() {
         </div>
       </section>
 
-      {/* ===================== THE STORY — why him ===================== */}
+      {/* ===================== TEACHING PHILOSOPHY ===================== */}
       <section className="bg-ivory py-20 md:py-28">
         <div className="max-w-2xl mx-auto px-6 lg:px-8">
-          <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-8">Why study with Alexander</p>
+          <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-8">Teaching Philosophy</p>
           <p className="font-serif text-charcoal text-[20px] sm:text-[21px] leading-[1.8]">
-            Alexander started at five and learned the way his heroes did — by ear, by feel, chasing the sound until it was his own. By eleven he was playing gigs around Boston; he went on to study at Berklee College of Music on a full scholarship. He still performs, and he has spent years teaching students — from their first notes to conservatory auditions.
+            Every student is different, so every course of study is too. Some arrive wanting the discipline of classical technique; others want to improvise, compose, or finally learn a favorite piece. As a Steinway Educator and full-scholarship graduate of Berklee College of Music, Alexander builds each lesson plan around the student in front of him — from a first lesson through conservatory and audition preparation.
           </p>
           <p className="font-serif text-charcoal text-[20px] sm:text-[21px] leading-[1.8] mt-7">
-            He does not treat piano as a chore to get through. He teaches you to <span className="italic">make music</span> — so you actually want to sit down and play.
+            The goal is never simply to get through a piece, but to understand it — technically and musically — so that playing the piano becomes something a student carries with them.
           </p>
+        </div>
+      </section>
+
+      {/* ===================== STUDENT RECITALS AT STEINWAY ===================== */}
+      <section className="bg-ivory-deep py-20 md:py-28 border-y border-rule">
+        <div className="max-w-2xl mx-auto px-6 lg:px-8 text-center">
+          <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-6">Steinway Educator</p>
+          <h2 className="font-display text-[36px] sm:text-[48px] leading-[1.08] font-light text-charcoal mb-8">
+            Student Recitals at<br />Steinway &amp; Sons Beverly Hills
+          </h2>
+          <div className="h-px w-16 bg-bronze mx-auto mb-8" />
+          <p className="font-serif text-charcoal/90 text-[19px] sm:text-[20px] leading-[1.75]">
+            Students have the opportunity to showcase their musical development through recitals at Steinway Piano Gallery in Beverly Hills. These performances cultivate confidence, stage presence, artistic expression and musicianship, providing a meaningful extension of their private piano education.
+          </p>
+          {/* TODO(Alex): add authentic photography from the Steinway Beverly Hills showroom here once available */}
         </div>
       </section>
 
@@ -247,8 +295,23 @@ export default function Lessons() {
           </p>
           <div className="text-center mt-10">
             <a href="#book" className="inline-block bg-bronze text-ivory font-sans text-[12px] tracking-label uppercase px-9 py-4 hover:bg-bronze-light transition-colors">
-              Book your first lesson →
+              Request a Consultation →
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================== FAQ ===================== */}
+      <section className="bg-ivory-deep py-20 md:py-28">
+        <div className="max-w-2xl mx-auto px-6 lg:px-8">
+          <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-12 text-center">Frequently Asked Questions</p>
+          <div className="space-y-10">
+            {FAQS.map((f) => (
+              <div key={f.q}>
+                <p className="font-display text-[22px] text-charcoal leading-snug mb-2.5">{f.q}</p>
+                <p className="font-serif text-graphite text-[17px] leading-[1.7]">{f.a}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -257,10 +320,10 @@ export default function Lessons() {
       <section id="book" className="bg-charcoal text-ivory py-24 md:py-32 scroll-mt-20">
         <div className="max-w-xl mx-auto px-6 lg:px-8">
           <div className="text-center mb-12">
-            <p className="font-sans text-[10px] tracking-label uppercase text-bronze-light mb-7">Request your seat</p>
+            <p className="font-sans text-[10px] tracking-label uppercase text-bronze-light mb-7">Request a Consultation</p>
             <h2 className="font-display text-[40px] sm:text-[52px] leading-[1.05] font-light text-ivory mb-6">Let's begin.</h2>
             <p className="font-serif text-ivory/65 text-[18px] leading-[1.7]">
-              Send this and I'll text you back — usually within the hour — to set up your first lesson.
+              Send this and I'll follow up personally — usually within the hour — to arrange next steps.
             </p>
           </div>
 
@@ -270,7 +333,7 @@ export default function Lessons() {
                 <>
                   <p className="font-sans text-[10px] tracking-label uppercase text-bronze-light mb-4">Got it — talk soon</p>
                   <p className="font-serif italic text-ivory text-[20px] leading-relaxed">
-                    Thank you — I have your request and I'll text you back, usually within the hour, to set up your first lesson. In a hurry? Text me at <a href={SMS} className="underline decoration-bronze-light underline-offset-4">(857) 498-8487</a>.
+                    Thank you — I have your request and I'll follow up personally, usually within the hour, to arrange next steps. In a hurry? Text me at <a href={SMS} className="underline decoration-bronze-light underline-offset-4">(857) 498-8487</a>.
                   </p>
                 </>
               ) : (
@@ -293,18 +356,21 @@ export default function Lessons() {
                 aria-hidden="true"
                 style={{ position: 'absolute', left: '-9999px', opacity: 0, pointerEvents: 'none' }}
               />
-              <DarkField label="Your name" name="name" required />
-              <DarkField label="Phone (so I can text you back)" name="phone" type="tel" required />
+              <DarkField label="Student or parent name" name="name" required />
+              <DarkField label="Phone" name="phone" type="tel" required />
               <DarkField label="Email (optional)" name="email" type="email" />
+              <DarkField label="Student age group (optional)" name="age_group" placeholder="e.g. child, teen, adult" />
+              <DarkField label="Piano experience (optional)" name="experience" placeholder="e.g. beginner, some experience, advanced" />
+              <DarkField label="Neighborhood or preferred lesson location (optional)" name="neighborhood" />
+              <DarkField label="Scheduling preferences (optional)" name="scheduling" placeholder="e.g. weekday evenings, weekends" />
               <div>
                 <label className="block font-sans text-[10px] tracking-label uppercase text-bronze-light mb-3">
-                  Who's it for &amp; level<span className="text-bronze-light/70 ml-1">*</span>
+                  Musical goals (optional)
                 </label>
                 <textarea
-                  name="about"
-                  required
+                  name="goals"
                   rows={3}
-                  placeholder="e.g. my 8-year-old, total beginner — Beverly Hills. Or: me, played years ago, want to get back into it."
+                  placeholder="What you'd like to work toward, or anything else I should know."
                   className="w-full bg-transparent border-0 border-b border-ivory/25 pb-3 text-ivory font-serif text-[18px] focus:outline-none focus:border-bronze-light transition-colors resize-none placeholder:text-ivory/35 placeholder:italic"
                 />
               </div>
@@ -313,7 +379,7 @@ export default function Lessons() {
                 disabled={status === 'sending'}
                 className="w-full bg-bronze text-ivory font-sans text-[12px] tracking-label uppercase px-9 py-4 hover:bg-bronze-light transition-colors disabled:opacity-50"
               >
-                {status === 'sending' ? 'Sending…' : 'Request my first lesson'}
+                {status === 'sending' ? 'Sending…' : 'Request a Consultation'}
               </button>
               {status === 'error' && (
                 <p className="font-serif italic text-[15px] text-bronze-light text-center">
@@ -336,7 +402,7 @@ export default function Lessons() {
   );
 }
 
-function DarkField({ label, name, type = 'text', required = false }: { label: string; name: string; type?: string; required?: boolean }) {
+function DarkField({ label, name, type = 'text', required = false, placeholder }: { label: string; name: string; type?: string; required?: boolean; placeholder?: string }) {
   return (
     <div>
       <label className="block font-sans text-[10px] tracking-label uppercase text-bronze-light mb-3">
@@ -346,7 +412,8 @@ function DarkField({ label, name, type = 'text', required = false }: { label: st
         name={name}
         type={type}
         required={required}
-        className="w-full bg-transparent border-0 border-b border-ivory/25 pb-3 text-ivory font-serif text-[18px] focus:outline-none focus:border-bronze-light transition-colors"
+        placeholder={placeholder}
+        className="w-full bg-transparent border-0 border-b border-ivory/25 pb-3 text-ivory font-serif text-[18px] focus:outline-none focus:border-bronze-light transition-colors placeholder:text-ivory/35 placeholder:italic"
       />
     </div>
   );

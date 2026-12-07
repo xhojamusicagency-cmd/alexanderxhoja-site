@@ -24,7 +24,7 @@ const REEL = [
 export default function Home() {
   usePageTitle(
     undefined,
-    'Alexander Xhoja — a Los Angeles pianist, composer, and private piano teacher. Performances and lessons across greater Los Angeles.'
+    'Alexander Xhoja — Steinway Educator, pianist, composer, and full-scholarship graduate of Berklee College of Music. Performances and private piano instruction in Beverly Hills and across Los Angeles.'
   );
 
   return (
@@ -53,7 +53,7 @@ export default function Home() {
         <div className="relative z-10 h-full flex items-end pb-16 sm:pb-20 lg:pb-28">
           <div className="px-6 sm:px-10 lg:px-16 max-w-[1400px] mx-auto w-full">
             <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-6">
-              Pianist · Composer · Bandleader
+              Pianist · Composer · Educator
             </p>
             <h1 className="font-display text-[76px] sm:text-[112px] lg:text-[164px] leading-[0.9] tracking-[-0.025em] font-light text-charcoal max-w-[16ch]">
               Alexander<br />Xhoja.
@@ -78,8 +78,9 @@ export default function Home() {
       {/* ============================================================ */}
       <section className="border-y border-rule bg-ivory">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 py-8 sm:py-6 flex flex-col sm:flex-row items-center gap-y-4 sm:gap-x-12 sm:justify-between">
-          <Credential label="Full Scholarship" value="Berklee College of Music" />
-          <Credential label="MVP" value="Massachusetts Association of Jazz Education" />
+          <Credential label="Steinway Educator" value="Steinway Piano Gallery Beverly Hills" />
+          <Credential label="Full-Scholarship Recipient" value="Berklee College of Music" />
+          <Credential label="Bachelor of Music" value="Piano Performance" />
         </div>
       </section>
 
