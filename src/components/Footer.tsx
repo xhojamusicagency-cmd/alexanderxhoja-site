@@ -64,6 +64,7 @@ export default function Footer() {
 
         <div className="border-t border-rule pt-8 text-center font-sans text-[11px] tracking-[0.18em] uppercase text-graphite">
           <p>&copy; {new Date().getFullYear()} Alexander Xhoja. All rights reserved.</p>
+          <p className="mt-3"><Link to="/privacy" className="hover:text-bronze transition-colors">Privacy Policy</Link></p>
         </div>
       </div>
     </footer>

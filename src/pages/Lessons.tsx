@@ -34,7 +34,7 @@ const HEAR = [
   { title: 'Mambo Influenciado', context: 'Solo arrangement', youtubeId: 'K5Tq02Us8iM' },
 ];
 
-const areas = ['Beverly Hills', 'Bel-Air', 'Brentwood', 'Pacific Palisades', 'Hancock Park', 'Hollywood Hills', 'Los Feliz', 'Studio City', 'Sherman Oaks', 'Encino', 'Calabasas', 'Toluca Lake'];
+const areas = ['Encino', 'Tarzana', 'Sherman Oaks', 'Studio City', 'Woodland Hills', 'Toluca Lake', 'Calabasas', 'Agoura Hills', 'Hollywood Hills', 'Los Feliz', 'Beverly Hills', 'Bel-Air', 'Brentwood', 'Pacific Palisades', 'Hancock Park'];
 
 const packages = [
   { label: 'Single lesson', price: '$110', unit: 'per lesson', highlight: false },
@@ -44,8 +44,8 @@ const packages = [
 
 export default function Lessons() {
   usePageTitle(
-    'Private Piano Lessons in Los Angeles',
-    'Study privately with Alexander Xhoja — a working concert pianist and Berklee full-scholarship graduate offering in-home piano lessons across greater Los Angeles. A small studio, a few seats each season.'
+    'Private Piano Lessons in Encino, Tarzana & Sherman Oaks | Alexander Xhoja',
+    'Private piano lessons in Encino, Tarzana, Sherman Oaks, Studio City, and across the Westside with Alexander Xhoja, a Berklee full-scholarship graduate. In-home and in-studio — beginners, adult returners, and audition prep. From $90 per lesson.'
   );
 
   const [status, setStatus] = useState<Status>('idle');

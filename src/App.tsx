@@ -9,6 +9,7 @@ import Videos from './pages/Videos';
 import Gallery from './pages/Gallery';
 import Contact from './pages/Contact';
 import Lessons from './pages/Lessons';
+import Privacy from './pages/Privacy';
 import StudioIndex from './studio/StudioIndex';
 import StudentPage from './studio/StudentPage';
 
@@ -40,6 +41,7 @@ function PublicSite() {
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/lessons" element={<Lessons />} />
         <Route path="/piano-lessons" element={<Navigate to="/lessons" replace />} />
+        <Route path="/privacy" element={<Privacy />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/booking" element={<Navigate to="/contact" replace />} />
         <Route path="/booking-inquiry" element={<Navigate to="/contact" replace />} />

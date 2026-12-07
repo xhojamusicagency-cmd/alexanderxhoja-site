@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.alexanderxhoja.com/sitemap.xml
+Sitemap: https://pianowithalexander.com/sitemap.xml
