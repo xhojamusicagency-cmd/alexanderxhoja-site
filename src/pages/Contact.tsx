@@ -58,7 +58,7 @@ export default function Contact() {
     <div className="bg-ivory text-charcoal">
       {/* Hero */}
       <section className="px-6 sm:px-10 lg:px-16 max-w-[1400px] mx-auto pt-12 sm:pt-20 pb-12">
-        <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-6">
+        <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-6">
           Get in touch
         </p>
         <h1 className="font-display text-[56px] sm:text-[80px] leading-[0.95] tracking-[-0.02em] font-light text-charcoal mb-6">
@@ -74,7 +74,7 @@ export default function Contact() {
       <section className="px-6 sm:px-10 lg:px-16 max-w-2xl mx-auto pb-32">
         {status === 'sent' ? (
           <div className="text-center py-20 border-t border-b border-rule">
-            <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-4">
+            <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-4">
               {sentVia === 'form' ? 'Message sent' : 'One last tap — hit send'}
             </p>
             <p className="font-serif italic text-charcoal text-[20px] leading-relaxed">
@@ -100,7 +100,7 @@ export default function Contact() {
             <Field label="Phone (optional)" name="phone" type="tel" />
 
             <div>
-              <label className="block font-sans text-[10px] tracking-label uppercase text-bronze mb-3">
+              <label className="block font-sans text-[11px] tracking-label uppercase text-bronze mb-3">
                 Inquiry type
               </label>
               <select
@@ -123,7 +123,7 @@ export default function Contact() {
             <Field label="Event date (if applicable)" name="event_date" type="date" />
 
             <div>
-              <label className="block font-sans text-[10px] tracking-label uppercase text-bronze mb-3">
+              <label className="block font-sans text-[11px] tracking-label uppercase text-bronze mb-3">
                 Message
               </label>
               <textarea
@@ -138,7 +138,7 @@ export default function Contact() {
             <button
               type="submit"
               disabled={status === 'sending'}
-              className="font-sans text-[11px] tracking-label uppercase text-charcoal border-b border-bronze pb-1.5 hover:text-bronze transition-colors disabled:opacity-50"
+              className="font-sans text-[12px] tracking-label uppercase text-charcoal border-b border-bronze pb-1.5 hover:text-bronze transition-colors disabled:opacity-50"
             >
               {status === 'sending' ? 'Sending…' : 'Send Inquiry'}
             </button>
@@ -153,7 +153,7 @@ export default function Contact() {
 
         {/* Direct contact */}
         <div className="mt-20 pt-10 border-t border-rule">
-          <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-6">
+          <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-6">
             Or reach out directly
           </p>
           <p className="font-serif text-charcoal text-[20px]">
@@ -180,7 +180,7 @@ export default function Contact() {
 function Field({ label, name, type = 'text', required = false }: { label: string; name: string; type?: string; required?: boolean }) {
   return (
     <div>
-      <label className="block font-sans text-[10px] tracking-label uppercase text-bronze mb-3">
+      <label className="block font-sans text-[11px] tracking-label uppercase text-bronze mb-3">
         {label}{required && <span className="text-bronze/70 ml-1">*</span>}
       </label>
       <input

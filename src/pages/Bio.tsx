@@ -12,7 +12,7 @@ export default function Bio() {
       <section className="px-6 sm:px-10 lg:px-16 max-w-[1400px] mx-auto pt-8 sm:pt-12 pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
           <div className="lg:col-span-6">
-            <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-8">
+            <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-8">
               Biography
             </p>
             <h1 className="font-display text-[56px] sm:text-[80px] leading-[0.95] tracking-[-0.02em] font-light text-charcoal mb-10">
@@ -71,7 +71,7 @@ export default function Bio() {
             </p>
             <footer className="mt-10">
               <span className="block h-px w-12 bg-bronze-light mx-auto mb-5" />
-              <span className="font-sans text-[11px] tracking-[0.22em] uppercase text-ivory/60">
+              <span className="font-sans text-[12px] tracking-[0.22em] uppercase text-ivory/60">
                 Chick Corea, to Alexander
               </span>
             </footer>
@@ -101,7 +101,7 @@ export default function Bio() {
       {/* Credentials */}
       <section className="py-24 md:py-32 bg-ivory">
         <div className="max-w-2xl mx-auto px-6 lg:px-8">
-          <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-10 text-center">
+          <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-10 text-center">
             Credentials
           </p>
           <ul className="space-y-5 font-serif text-charcoal/85 text-[18px] leading-[1.6]">

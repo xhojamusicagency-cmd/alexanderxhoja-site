@@ -52,11 +52,11 @@ export default function Home() {
         {/* Hero content — left-aligned, asymmetric, magazine-feel */}
         <div className="relative z-10 h-full flex items-end pb-16 sm:pb-20 lg:pb-28">
           <div className="px-6 sm:px-10 lg:px-16 max-w-[1400px] mx-auto w-full">
-            <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-6">
+            <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-6">
               Pianist · Composer · Educator
             </p>
             <h1 className="font-display text-[76px] sm:text-[112px] lg:text-[164px] leading-[0.9] tracking-[-0.025em] font-light text-charcoal max-w-[16ch]">
-              Alexander<br />Xhoja.
+              Alexander<br />Xhoja
             </h1>
             <div className="mt-10 flex flex-col sm:flex-row gap-8 sm:items-end sm:justify-between">
               <p className="font-serif italic text-[20px] sm:text-[22px] text-graphite leading-[1.55] max-w-md">
@@ -64,7 +64,7 @@ export default function Home() {
               </p>
               <Link
                 to="/videos"
-                className="font-sans text-[11px] tracking-label uppercase text-charcoal border-b border-bronze pb-1.5 hover:text-bronze transition-colors whitespace-nowrap"
+                className="font-sans text-[12px] tracking-label uppercase text-charcoal border-b border-bronze pb-1.5 hover:text-bronze transition-colors whitespace-nowrap"
               >
                 Watch Performances ↓
               </Link>
@@ -91,7 +91,7 @@ export default function Home() {
         <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-14">
             <div>
-              <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-4">
+              <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-4">
                 Performance Reel
               </p>
               <h2 className="font-display text-[44px] sm:text-[64px] leading-[1.0] tracking-[-0.02em] font-light text-charcoal">
@@ -100,7 +100,7 @@ export default function Home() {
             </div>
             <Link
               to="/videos"
-              className="font-sans text-[11px] tracking-label uppercase text-charcoal border-b border-bronze pb-1.5 hover:text-bronze transition-colors mt-6 sm:mt-0"
+              className="font-sans text-[12px] tracking-label uppercase text-charcoal border-b border-bronze pb-1.5 hover:text-bronze transition-colors mt-6 sm:mt-0"
             >
               All 9 Videos
             </Link>
@@ -117,7 +117,7 @@ export default function Home() {
                   />
                   <div className="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/10 transition-colors" />
                 </div>
-                <p className="font-sans text-[10px] tracking-[0.18em] uppercase text-bronze mb-2">
+                <p className="font-sans text-[11px] tracking-[0.18em] uppercase text-bronze mb-2">
                   {String(i + 1).padStart(2, '0')} / Watch
                 </p>
                 <h3 className="font-display text-[26px] leading-tight text-charcoal mb-1.5">
@@ -143,7 +143,7 @@ export default function Home() {
             </p>
             <footer className="mt-12">
               <span className="block h-px w-12 bg-bronze-light mx-auto mb-6" />
-              <span className="font-sans text-[11px] tracking-[0.22em] uppercase text-ivory/60">
+              <span className="font-sans text-[12px] tracking-[0.22em] uppercase text-ivory/60">
                 Chick Corea, to Alexander
               </span>
             </footer>
@@ -167,7 +167,7 @@ export default function Home() {
               </div>
             </div>
             <div className="lg:col-span-7">
-              <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-6">
+              <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-6">
                 About
               </p>
               <h2 className="font-display text-[44px] sm:text-[64px] leading-[1.0] tracking-[-0.02em] font-light text-charcoal mb-10">
@@ -182,7 +182,7 @@ export default function Home() {
               </p>
               <Link
                 to="/bio"
-                className="font-sans text-[11px] tracking-label uppercase text-charcoal border-b border-bronze pb-1.5 hover:text-bronze transition-colors"
+                className="font-sans text-[12px] tracking-label uppercase text-charcoal border-b border-bronze pb-1.5 hover:text-bronze transition-colors"
               >
                 Read the full story
               </Link>
@@ -203,7 +203,7 @@ export default function Home() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal/80 via-charcoal/55 to-charcoal/85" />
         <div className="relative z-10 max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 text-center">
-          <p className="font-sans text-[10px] tracking-label uppercase text-bronze-light mb-10">
+          <p className="font-sans text-[11px] tracking-label uppercase text-bronze-light mb-10">
             Live
           </p>
           <p className="font-display italic text-[28px] sm:text-[40px] text-ivory leading-snug max-w-2xl mx-auto">
@@ -217,7 +217,7 @@ export default function Home() {
       {/* ============================================================ */}
       <section className="bg-ivory py-24 md:py-32">
         <div className="max-w-3xl mx-auto px-6 lg:px-8 text-center">
-          <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-6">
+          <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-6">
             Bookings
           </p>
           <h2 className="font-display text-3xl sm:text-5xl text-charcoal font-light leading-tight mb-8">
@@ -225,7 +225,7 @@ export default function Home() {
           </h2>
           <Link
             to="/contact"
-            className="inline-block font-sans text-[11px] tracking-label uppercase text-charcoal border-b border-bronze pb-1.5 hover:text-bronze transition-colors"
+            className="inline-block font-sans text-[12px] tracking-label uppercase text-charcoal border-b border-bronze pb-1.5 hover:text-bronze transition-colors"
           >
             Get in touch
           </Link>
@@ -238,7 +238,7 @@ export default function Home() {
 function Credential({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col sm:flex-row sm:items-baseline gap-x-3 gap-y-1 text-center sm:text-left">
-      <span className="font-sans text-[10px] tracking-label uppercase text-bronze whitespace-nowrap">
+      <span className="font-sans text-[11px] tracking-label uppercase text-bronze whitespace-nowrap">
         {label}
       </span>
       <span className="font-display italic text-[17px] sm:text-[19px] text-charcoal">

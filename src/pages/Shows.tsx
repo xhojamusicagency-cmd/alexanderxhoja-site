@@ -30,7 +30,7 @@ export default function Shows() {
     <div className="bg-ivory text-charcoal">
       {/* Hero */}
       <section className="px-6 sm:px-10 lg:px-16 max-w-[1400px] mx-auto pt-12 sm:pt-20 pb-12">
-        <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-6">
+        <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-6">
           Performances
         </p>
         <h1 className="font-display text-[56px] sm:text-[80px] leading-[0.95] tracking-[-0.02em] font-light text-charcoal mb-6">
@@ -41,7 +41,7 @@ export default function Shows() {
 
       {/* Upcoming */}
       <section className="px-6 sm:px-10 lg:px-16 max-w-3xl mx-auto py-12">
-        <h2 className="font-sans text-[10px] tracking-label uppercase text-bronze mb-10">
+        <h2 className="font-sans text-[11px] tracking-label uppercase text-bronze mb-10">
           Upcoming
         </h2>
         {UPCOMING_SHOWS.length === 0 ? (
@@ -57,7 +57,7 @@ export default function Shows() {
 
       {/* Past */}
       <section className="px-6 sm:px-10 lg:px-16 max-w-3xl mx-auto py-12 pb-32">
-        <h2 className="font-sans text-[10px] tracking-label uppercase text-bronze mb-10">
+        <h2 className="font-sans text-[11px] tracking-label uppercase text-bronze mb-10">
           Past Performances
         </h2>
         <ul className="divide-y divide-rule border-t border-rule">
@@ -71,7 +71,7 @@ export default function Shows() {
 function ShowRow({ show }: { show: Show }) {
   return (
     <li className="grid grid-cols-1 sm:grid-cols-[200px_1fr] gap-2 sm:gap-8 py-6">
-      <div className="font-sans text-[11px] tracking-[0.18em] uppercase text-bronze pt-1">
+      <div className="font-sans text-[12px] tracking-[0.18em] uppercase text-bronze pt-1">
         {show.date}
       </div>
       <div>

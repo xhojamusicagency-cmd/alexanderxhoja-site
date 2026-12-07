@@ -129,7 +129,7 @@ export default function Lessons() {
       <section className="px-6 sm:px-10 lg:px-16 max-w-[1400px] mx-auto pt-8 sm:pt-14 pb-16 lg:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-7">
-            <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-7">
+            <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-7">
               Private Piano Studio · Beverly Hills &amp; Los Angeles
             </p>
             <h1 className="font-display text-[48px] sm:text-[68px] leading-[0.98] tracking-[-0.02em] font-light text-charcoal mb-8">
@@ -137,7 +137,7 @@ export default function Lessons() {
             </h1>
             <div className="h-px w-20 bg-bronze mb-8" />
             <p className="font-serif text-[19px] sm:text-[21px] leading-[1.6] text-graphite max-w-xl mb-10">
-              A professional pianist and <span className="text-charcoal">Steinway Educator</span> — full-scholarship graduate of Berklee College of Music — offering personalized private piano instruction in Beverly Hills and across Los Angeles.
+              A professional pianist and <span className="text-charcoal">Steinway Educator</span> — full-scholarship graduate of Berklee College of Music — offering personalized private piano instruction in Beverly Hills and across Los Angeles. A few new students are accepted each season.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 sm:items-center">
               <a href="#book" className="inline-block text-center bg-bronze text-ivory font-sans text-[12px] tracking-label uppercase px-9 py-4 hover:bg-bronze-light transition-colors">
@@ -147,7 +147,7 @@ export default function Lessons() {
                 Hear him play
               </a>
             </div>
-            <p className="font-sans text-[12px] tracking-[0.06em] text-graphite/80 mt-6">
+            <p className="font-sans text-[13px] tracking-[0.06em] text-graphite/80 mt-6">
               All ages &amp; levels · in your home, in Beverly Hills and across Los Angeles
             </p>
           </div>
@@ -162,13 +162,13 @@ export default function Lessons() {
       {/* ===================== AREAS — high, so visitors see it fast ===================== */}
       <section className="bg-ivory-deep py-14 md:py-16 border-y border-rule">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 text-center">
-          <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-8">In-home lessons in Beverly Hills &amp; across Los Angeles</p>
+          <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-8">In-home lessons in Beverly Hills &amp; across Los Angeles</p>
           <ul className="flex flex-wrap justify-center gap-x-8 gap-y-3 max-w-4xl mx-auto">
             {areas.map((a) => (
               <li key={a} className="font-display italic text-[20px] sm:text-[24px] text-charcoal">{a}</li>
             ))}
           </ul>
-          <p className="font-serif text-graphite text-[15px] mt-6 max-w-2xl mx-auto">
+          <p className="font-serif text-graphite text-[17px] mt-6 max-w-2xl mx-auto">
             Primarily serving Beverly Hills, Bel Air, Holmby Hills, West Hollywood, Brentwood, Westwood, and Century City, with continued availability for existing students in the San Fernando Valley.
           </p>
         </div>
@@ -177,7 +177,7 @@ export default function Lessons() {
       {/* ===================== PROOF — video ===================== */}
       <section id="listen" className="bg-charcoal py-16 md:py-24 scroll-mt-20">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
-          <p className="font-sans text-[10px] tracking-label uppercase text-bronze-light mb-7 text-center">Hear him play</p>
+          <p className="font-sans text-[11px] tracking-label uppercase text-bronze-light mb-7 text-center">Hear him play</p>
           <div className="relative aspect-video overflow-hidden bg-black/40 ring-1 ring-bronze/30">
             <iframe
               key={activeVideo.youtubeId}
@@ -215,7 +215,7 @@ export default function Lessons() {
       {/* ===================== TEACHING PHILOSOPHY ===================== */}
       <section className="bg-ivory py-20 md:py-28">
         <div className="max-w-2xl mx-auto px-6 lg:px-8">
-          <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-8">Teaching Philosophy</p>
+          <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-8">Teaching Philosophy</p>
           <p className="font-serif text-charcoal text-[20px] sm:text-[21px] leading-[1.8]">
             Every student is different, so every course of study is too. Some arrive wanting the discipline of classical technique; others want to improvise, compose, or finally learn a favorite piece. As a Steinway Educator and full-scholarship graduate of Berklee College of Music, Alexander builds each lesson plan around the student in front of him — from a first lesson through conservatory and audition preparation.
           </p>
@@ -228,7 +228,7 @@ export default function Lessons() {
       {/* ===================== STUDENT RECITALS AT STEINWAY ===================== */}
       <section className="bg-ivory-deep py-20 md:py-28 border-y border-rule">
         <div className="max-w-2xl mx-auto px-6 lg:px-8 text-center">
-          <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-6">Steinway Educator</p>
+          <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-6">Steinway Educator</p>
           <h2 className="font-display text-[36px] sm:text-[48px] leading-[1.08] font-light text-charcoal mb-8">
             Student Recitals at<br />Steinway &amp; Sons Beverly Hills
           </h2>
@@ -243,7 +243,7 @@ export default function Lessons() {
       {/* ===================== CREDENTIALS ===================== */}
       <section className="bg-ivory py-20 md:py-28">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
-          <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-12 text-center">Credentials</p>
+          <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-12 text-center">Credentials</p>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-9">
             {credentials.map((c) => (
               <li key={c.t} className="border-l-2 border-bronze/30 pl-5">
@@ -258,7 +258,7 @@ export default function Lessons() {
       {/* ===================== TRANSFORMATION ===================== */}
       <section className="bg-ivory-deep py-20 md:py-28">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
-          <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-12 text-center">What changes</p>
+          <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-12 text-center">What changes</p>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-10">
             {transformations.map((t) => (
               <div key={t.who}>
@@ -274,7 +274,7 @@ export default function Lessons() {
       {/* ===================== PACKAGES / RATES ===================== */}
       <section className="bg-ivory py-20 md:py-28">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
-          <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-4 text-center">Lessons &amp; rates</p>
+          <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-4 text-center">Lessons &amp; rates</p>
           <h2 className="font-display text-[40px] sm:text-[52px] leading-[1.05] font-light text-charcoal mb-12 text-center">
             Simple rates.<br />Better with a bundle.
           </h2>
@@ -284,7 +284,7 @@ export default function Lessons() {
                 key={p.label}
                 className={`p-8 text-center ${p.highlight ? 'border-2 border-bronze bg-ivory-deep' : 'border border-rule'}`}
               >
-                <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-5 min-h-[2.4em] flex items-center justify-center">{p.label}</p>
+                <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-5 min-h-[2.4em] flex items-center justify-center">{p.label}</p>
                 <p className="font-display text-[56px] leading-none text-charcoal">{p.price}</p>
                 <p className="font-serif italic text-graphite text-[15px] mt-3">{p.unit}</p>
               </div>
@@ -304,7 +304,7 @@ export default function Lessons() {
       {/* ===================== FAQ ===================== */}
       <section className="bg-ivory-deep py-20 md:py-28">
         <div className="max-w-2xl mx-auto px-6 lg:px-8">
-          <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-12 text-center">Frequently Asked Questions</p>
+          <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-12 text-center">Frequently Asked Questions</p>
           <div className="space-y-10">
             {FAQS.map((f) => (
               <div key={f.q}>
@@ -320,7 +320,7 @@ export default function Lessons() {
       <section id="book" className="bg-charcoal text-ivory py-24 md:py-32 scroll-mt-20">
         <div className="max-w-xl mx-auto px-6 lg:px-8">
           <div className="text-center mb-12">
-            <p className="font-sans text-[10px] tracking-label uppercase text-bronze-light mb-7">Request a Consultation</p>
+            <p className="font-sans text-[11px] tracking-label uppercase text-bronze-light mb-7">Request a Consultation</p>
             <h2 className="font-display text-[40px] sm:text-[52px] leading-[1.05] font-light text-ivory mb-6">Let's begin.</h2>
             <p className="font-serif text-ivory/65 text-[18px] leading-[1.7]">
               Send this and I'll follow up personally — usually within the hour — to arrange next steps.
@@ -331,14 +331,14 @@ export default function Lessons() {
             <div className="text-center py-16 border-t border-b border-ivory/15">
               {sentVia === 'form' ? (
                 <>
-                  <p className="font-sans text-[10px] tracking-label uppercase text-bronze-light mb-4">Got it — talk soon</p>
+                  <p className="font-sans text-[11px] tracking-label uppercase text-bronze-light mb-4">Got it — talk soon</p>
                   <p className="font-serif italic text-ivory text-[20px] leading-relaxed">
                     Thank you — I have your request and I'll follow up personally, usually within the hour, to arrange next steps. In a hurry? Text me at <a href={SMS} className="underline decoration-bronze-light underline-offset-4">(857) 498-8487</a>.
                   </p>
                 </>
               ) : (
                 <>
-                  <p className="font-sans text-[10px] tracking-label uppercase text-bronze-light mb-4">One last tap — hit send</p>
+                  <p className="font-sans text-[11px] tracking-label uppercase text-bronze-light mb-4">One last tap — hit send</p>
                   <p className="font-serif italic text-ivory text-[20px] leading-relaxed">
                     Your note just opened in your email — give it a quick send and I'll text you back, usually within the hour. Rather skip it? Text me directly at <a href={SMS} className="underline decoration-bronze-light underline-offset-4">(857) 498-8487</a>.
                   </p>
@@ -364,7 +364,7 @@ export default function Lessons() {
               <DarkField label="Neighborhood or preferred lesson location (optional)" name="neighborhood" />
               <DarkField label="Scheduling preferences (optional)" name="scheduling" placeholder="e.g. weekday evenings, weekends" />
               <div>
-                <label className="block font-sans text-[10px] tracking-label uppercase text-bronze-light mb-3">
+                <label className="block font-sans text-[11px] tracking-label uppercase text-bronze-light mb-3">
                   Musical goals (optional)
                 </label>
                 <textarea
@@ -390,7 +390,7 @@ export default function Lessons() {
           )}
 
           <div className="mt-12 pt-8 border-t border-ivory/15 text-center">
-            <p className="font-sans text-[10px] tracking-label uppercase text-bronze-light mb-5">Or reach me directly</p>
+            <p className="font-sans text-[11px] tracking-label uppercase text-bronze-light mb-5">Or reach me directly</p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
               <a href={SMS} className="font-sans text-[12px] tracking-label uppercase px-8 py-3.5 border border-ivory/25 text-ivory hover:border-bronze-light hover:text-bronze-light transition-colors">Text (857) 498-8487</a>
               <a href={TEL} className="font-sans text-[12px] tracking-label uppercase px-8 py-3.5 border border-ivory/25 text-ivory hover:border-bronze-light hover:text-bronze-light transition-colors">Call</a>
@@ -405,7 +405,7 @@ export default function Lessons() {
 function DarkField({ label, name, type = 'text', required = false, placeholder }: { label: string; name: string; type?: string; required?: boolean; placeholder?: string }) {
   return (
     <div>
-      <label className="block font-sans text-[10px] tracking-label uppercase text-bronze-light mb-3">
+      <label className="block font-sans text-[11px] tracking-label uppercase text-bronze-light mb-3">
         {label}{required && <span className="text-bronze-light/70 ml-1">*</span>}
       </label>
       <input

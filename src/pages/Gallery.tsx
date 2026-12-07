@@ -24,7 +24,7 @@ export default function Gallery() {
     <div className="bg-ivory text-charcoal">
       {/* Hero */}
       <section className="px-6 sm:px-10 lg:px-16 max-w-[1400px] mx-auto pt-12 sm:pt-20 pb-12">
-        <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-6">
+        <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-6">
           Photography
         </p>
         <h1 className="font-display text-[56px] sm:text-[80px] leading-[0.95] tracking-[-0.02em] font-light text-charcoal mb-6">
@@ -46,7 +46,7 @@ export default function Gallery() {
                 />
               </div>
               {p.caption && (
-                <figcaption className="mt-4 font-sans text-[10px] tracking-[0.18em] uppercase text-bronze">
+                <figcaption className="mt-4 font-sans text-[11px] tracking-[0.18em] uppercase text-bronze">
                   {p.caption}
                 </figcaption>
               )}

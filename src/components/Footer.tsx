@@ -9,7 +9,7 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <p className="font-display text-2xl font-light tracking-editorial text-charcoal mb-3">Alexander Xhoja</p>
-            <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-5">Pianist · Composer · Bandleader</p>
+            <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-5">Pianist · Composer · Bandleader</p>
             <p className="font-serif italic text-graphite text-[15px] leading-relaxed max-w-xs">
               Los Angeles · Berklee-trained. Telling stories through the piano.
             </p>
@@ -17,7 +17,7 @@ export default function Footer() {
 
           {/* Nav */}
           <div>
-            <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-5">Explore</p>
+            <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-5">Explore</p>
             <ul className="space-y-3 font-serif text-charcoal/80 text-[15px]">
               <li><Link to="/bio" className="hover:text-bronze transition-colors">Biography</Link></li>
               <li><Link to="/shows" className="hover:text-bronze transition-colors">Shows</Link></li>
@@ -29,7 +29,7 @@ export default function Footer() {
 
           {/* Connect */}
           <div>
-            <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-5">Connect</p>
+            <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-5">Connect</p>
             <ul className="space-y-3 font-serif text-charcoal/80 text-[15px]">
               <li>
                 <a href="mailto:pianowithalexander@gmail.com" className="hover:text-bronze transition-colors">
@@ -62,7 +62,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-rule pt-8 text-center font-sans text-[11px] tracking-[0.18em] uppercase text-graphite">
+        <div className="border-t border-rule pt-8 text-center font-sans text-[12px] tracking-[0.18em] uppercase text-graphite">
           <p>&copy; {new Date().getFullYear()} Alexander Xhoja. All rights reserved.</p>
           <p className="mt-3"><Link to="/privacy" className="hover:text-bronze transition-colors">Privacy Policy</Link></p>
         </div>

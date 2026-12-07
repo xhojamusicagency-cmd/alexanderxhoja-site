@@ -12,7 +12,7 @@ export default function Privacy() {
   return (
     <div className="bg-ivory text-charcoal">
       <section className="px-6 sm:px-10 lg:px-16 max-w-3xl mx-auto pt-10 sm:pt-16 pb-20">
-        <p className="font-sans text-[10px] tracking-label uppercase text-bronze mb-6">Legal</p>
+        <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-6">Legal</p>
         <h1 className="font-display text-[46px] sm:text-[64px] leading-[0.95] tracking-[-0.02em] font-light text-charcoal mb-6">
           Privacy Policy
         </h1>
