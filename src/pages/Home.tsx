@@ -24,7 +24,7 @@ const REEL = [
 export default function Home() {
   usePageTitle(
     undefined,
-    'Alexander Xhoja — Steinway Educator, pianist, composer, and full-scholarship graduate of Berklee College of Music. Performances and private piano instruction in Beverly Hills and across Los Angeles.'
+    'Alexander Xhoja — Los Angeles pianist, composer, and bandleader, and founder of Xhoja Music Agency. A Steinway Educator and full-scholarship graduate of Berklee College of Music, performing and teaching private piano in Beverly Hills and across Los Angeles.'
   );
 
   return (
@@ -53,7 +53,7 @@ export default function Home() {
         <div className="relative z-10 h-full flex items-end pb-16 sm:pb-20 lg:pb-28">
           <div className="px-6 sm:px-10 lg:px-16 max-w-[1400px] mx-auto w-full">
             <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-6">
-              Pianist · Composer · Educator
+              Pianist · Composer · Bandleader
             </p>
             <h1 className="font-display text-[76px] sm:text-[112px] lg:text-[164px] leading-[0.9] tracking-[-0.025em] font-light text-charcoal max-w-[16ch]">
               Alexander<br />Xhoja
@@ -77,10 +77,11 @@ export default function Home() {
       {/* CREDENTIALS RIBBON — single elegant line of accolades         */}
       {/* ============================================================ */}
       <section className="border-y border-rule bg-ivory">
-        <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 py-8 sm:py-6 flex flex-col sm:flex-row items-center gap-y-4 sm:gap-x-12 sm:justify-between">
+        <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 py-8 sm:py-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-6 sm:gap-y-7 lg:gap-y-0 gap-x-8 lg:gap-x-10 justify-items-center sm:justify-items-start">
           <Credential label="Steinway Educator" value="Steinway Piano Gallery Beverly Hills" />
           <Credential label="Full-Scholarship Recipient" value="Berklee College of Music" />
           <Credential label="Bachelor of Music" value="Piano Performance" />
+          <Credential label="Founder & CEO" value="Xhoja Music Agency" />
         </div>
       </section>
 
@@ -175,7 +176,7 @@ export default function Home() {
               </h2>
               <div className="h-px w-16 bg-bronze mb-10" />
               <p className="font-serif text-[19px] sm:text-[21px] text-charcoal/85 leading-[1.75] mb-6">
-                Alexander Xhoja fell in love with the piano at five — his father, a music teacher, gave him his first lessons. He learned by ear, went on to Berklee College of Music on a full scholarship, and today performs and teaches across Los Angeles.
+                Alexander Xhoja fell in love with the piano at five — his father, a music teacher, gave him his first lessons. He learned by ear, went on to Berklee College of Music on a full scholarship, and today performs as a soloist and with his own jazz trio, composes, and teaches across Los Angeles.
               </p>
               <p className="font-serif italic text-[18px] text-graphite leading-[1.7] mb-10 max-w-md">
                 His playing moves across classical, jazz, and pop.

@@ -67,7 +67,7 @@ const FAQS = [
 
 export default function Lessons() {
   usePageTitle(
-    'Private Piano Lessons in Beverly Hills, Bel Air & Brentwood | Alexander Xhoja',
+    'Private Piano Lessons in Beverly Hills, Bel Air & Brentwood',
     'Private piano lessons in Beverly Hills, Bel Air, Brentwood, West Hollywood, and across Los Angeles with Alexander Xhoja — a Steinway Educator and full-scholarship graduate of Berklee College of Music. In-home instruction for all ages and levels, with student recital opportunities at Steinway Piano Gallery Beverly Hills.'
   );
 

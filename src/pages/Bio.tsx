@@ -3,7 +3,7 @@ import usePageTitle from '../hooks/usePageTitle';
 export default function Bio() {
   usePageTitle(
     'Biography',
-    'Alexander Xhoja — Steinway Educator, pianist, composer, and improviser. Bachelor of Music in Piano Performance, Berklee College of Music (full-scholarship recipient). Classical, jazz, and beyond.'
+    'Alexander Xhoja — Los Angeles pianist, composer, and bandleader, and founder of Xhoja Music Agency. A Steinway Educator and full-scholarship graduate of Berklee College of Music (B.M., Piano Performance). Classical, jazz, and beyond.'
   );
 
   return (
@@ -52,11 +52,22 @@ export default function Bio() {
             </p>
 
             <p className="mt-8">
-              He opened Berklee's commencement concert with a solo piano performance at Agganis Arena, in front of an audience of eight thousand.
+              He opened Berklee College of Music&rsquo;s 2026 Commencement Concert with a solo piano performance at Agganis Arena.
             </p>
 
             <p className="mt-8">
-              He has never lived inside a single style. Classical, jazz, pop — he moves between them the way a storyteller changes voice, listening less for a genre than for the truth in a song.
+              Today he is a Los Angeles&ndash;based pianist, composer, and Steinway Educator. Beyond his own performing, he is the founder and CEO of{' '}
+              <a
+                href="https://xhojamusicagency.com"
+                className="text-bronze hover:text-bronze-light underline decoration-rule underline-offset-4"
+              >
+                Xhoja Music Agency
+              </a>
+              , a live music and entertainment agency connecting professional musicians with weddings, corporate events, private celebrations, hospitality establishments, and cultural organizations across Boston and Los Angeles. The agency reflects the same commitment to musical excellence and artistic collaboration that has shaped his own playing &mdash; a way of creating meaningful opportunities for fellow musicians, too.
+            </p>
+
+            <p className="mt-8">
+              He has never lived inside a single style, or a single role. He performs as a soloist, leads his own jazz trio, accompanies vocalists, and collaborates with other instrumentalists and ensembles &mdash; moving through classical, jazz, Latin jazz, pop, and contemporary music the way a storyteller changes voice, listening less for a genre than for the truth in a song. He writes his own music, too, when the story calls for one that doesn&rsquo;t exist yet.
             </p>
 
             <p className="mt-8">
@@ -88,7 +99,7 @@ export default function Bio() {
         <div className="max-w-2xl mx-auto px-6 lg:px-8">
           <article className="font-serif text-charcoal text-[20px] sm:text-[21px] leading-[1.8] space-y-8">
             <p>
-              His mission has held steady since he was five: to create, to inspire, and to tell his story through music. Today, based in Los Angeles, he performs as a soloist and writes his own music — and he teaches, privately, in Beverly Hills and across Los Angeles, handing down what his father handed to him: not only how to play the notes, but how to mean them. He is a Steinway Educator, affiliated with Steinway Piano Gallery in Beverly Hills, where he also organizes recital opportunities for his students.
+              His mission has held steady since he was five: to create, to inspire, and to tell his story through music. He performs — as a soloist and alongside other musicians — and teaches privately in Beverly Hills and across Los Angeles, handing down what his father handed to him: not only how to play the notes, but how to mean them. As a Steinway Educator affiliated with Steinway Piano Gallery in Beverly Hills, he also organizes recital opportunities for his students there.
             </p>
 
             <p>
@@ -102,6 +113,28 @@ export default function Bio() {
         </div>
       </section>
 
+      {/* Selected Performances */}
+      <section className="py-24 md:py-32 bg-ivory-deep">
+        <div className="max-w-2xl mx-auto px-6 lg:px-8">
+          <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-10 text-center">
+            Selected Performances
+          </p>
+          <ul className="space-y-5 font-serif text-charcoal/85 text-[18px] leading-[1.6]">
+            {[
+              'Harvard Club of Boston',
+              'Regattabar',
+              'Massachusetts State House',
+              'Berklee College of Music 2026 Commencement Concert, Agganis Arena — opening solo pianist',
+            ].map((credit) => (
+              <li key={credit} className="grid grid-cols-[auto_1fr] gap-4 items-baseline">
+                <span className="text-bronze">·</span>
+                <span>{credit}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Credentials */}
       <section className="py-24 md:py-32 bg-ivory">
         <div className="max-w-2xl mx-auto px-6 lg:px-8">
@@ -111,8 +144,9 @@ export default function Bio() {
           <ul className="space-y-5 font-serif text-charcoal/85 text-[18px] leading-[1.6]">
             {[
               'Steinway Educator — Steinway Piano Gallery Beverly Hills',
-              'Bachelor of Music, Piano Performance — Berklee College of Music (Full-Scholarship Recipient)',
-              'Opened the Berklee College of Music Commencement Concert — Agganis Arena',
+              'Bachelor of Music, Piano Performance — Berklee College of Music',
+              'Berklee College of Music Full-Scholarship Recipient',
+              'Founder & CEO — Xhoja Music Agency',
               'Most Valuable Player — Massachusetts Association of Jazz Education',
             ].map((honor) => (
               <li key={honor} className="grid grid-cols-[auto_1fr] gap-4 items-baseline">
