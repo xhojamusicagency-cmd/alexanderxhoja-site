@@ -32,33 +32,13 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-.gold-underline {
-  position: relative;
-  display: inline-block;
+/* Mouse clicks never show the default blue ring; keyboard navigation still
+   gets a clear, on-brand focus indicator on every link and button site-wide. */
+:focus:not(:focus-visible) {
+  outline: none;
 }
 
-.gold-underline::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 60px;
-  height: 4px;
-  background-color: #C8973E;
-}
-
-/* Hero title with tighter line-height for elegant look */
-.hero-title {
-  line-height: 60px !important;
-}
-
-/* Navigation links with subtle opacity */
-.nav-link {
-  opacity: 0.8;
-  padding-bottom: 4px;
-  transition: opacity 0.3s ease, color 0.3s ease;
-}
-
-.nav-link:hover {
-  opacity: 1;
+:focus-visible {
+  outline: 2px solid #8B5E34;
+  outline-offset: 3px;
 }
