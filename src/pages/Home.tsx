@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import usePageTitle from '../hooks/usePageTitle';
 import YouTubeThumbnail from '../components/YouTubeThumbnail';
+import PlayGlyph from '../components/PlayGlyph';
 
 // Curated reel of the strongest performances surfaced on the homepage
 const REEL = [
@@ -44,30 +45,49 @@ export default function Home() {
           <source src="/hero-piano.mp4" type="video/mp4" />
         </video>
 
-        {/* IVORY WASH (not dark like XMA) — keeps the editorial light feel
-            while letting the piano video set the mood underneath */}
-        <div className="absolute inset-0 bg-ivory/55" />
-        <div className="absolute inset-0 bg-gradient-to-b from-ivory/40 via-transparent to-ivory" />
+        {/* Faint whole-frame tint so the video reads as atmospheric, not washed
+            out — legibility is carried by the dedicated scrim below instead,
+            so this can stay light regardless of how dark the video gets. */}
+        <div className="absolute inset-0 bg-ivory/10" />
+
+        {/* Text-zone scrim — sized to the text block, not the whole frame, so
+            the headline stays readable over any part of the video while the
+            rest of the frame (especially on desktop) stays clear. Opacity is
+            front-loaded (strong through most of the scrim, only fading right
+            at its own top edge) so the headline itself — not just the very
+            bottom — gets full legibility. */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-[90%] sm:h-[68%] lg:h-[60%]"
+          style={{ background: 'linear-gradient(to top, #F7F2EA 0%, rgba(247,242,234,0.9) 55%, rgba(247,242,234,0) 100%)' }}
+        />
 
         {/* Hero content — left-aligned, asymmetric, magazine-feel */}
-        <div className="relative z-10 h-full flex items-end pb-16 sm:pb-20 lg:pb-28">
+        <div className="relative z-10 h-full flex items-end pb-16 sm:pb-20 lg:pb-24">
           <div className="px-6 sm:px-10 lg:px-16 max-w-[1400px] mx-auto w-full">
             <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-6">
-              Pianist · Composer · Bandleader
+              Pianist · Composer · Educator · Bandleader
             </p>
             <h1 className="font-display text-[76px] sm:text-[112px] lg:text-[164px] leading-[0.9] tracking-[-0.025em] font-light text-charcoal max-w-[16ch]">
               Alexander<br />Xhoja
             </h1>
-            <div className="mt-10 flex flex-col sm:flex-row gap-8 sm:items-end sm:justify-between">
-              <p className="font-serif italic text-[20px] sm:text-[22px] text-graphite leading-[1.55] max-w-md">
-                A Los Angeles pianist and composer, Berklee-trained on a full scholarship.
+            <div className="mt-8 flex flex-col lg:flex-row gap-7 lg:items-end lg:justify-between">
+              <p className="font-serif italic text-[22px] sm:text-[25px] text-graphite leading-[1.5] max-w-lg">
+                A Los Angeles–based pianist, Steinway Educator, and full-scholarship graduate of Berklee College of Music.
               </p>
-              <Link
-                to="/videos"
-                className="font-sans text-[12px] tracking-label uppercase text-charcoal border-b border-bronze pb-1.5 hover:text-bronze transition-colors whitespace-nowrap"
-              >
-                Watch Performances ↓
-              </Link>
+              <div className="flex flex-wrap items-center gap-x-8 gap-y-3 shrink-0">
+                <Link
+                  to="/videos"
+                  className="font-sans text-[12px] tracking-label uppercase text-charcoal border-b border-bronze pb-1.5 hover:text-bronze transition-colors whitespace-nowrap"
+                >
+                  Watch Performances ↓
+                </Link>
+                <Link
+                  to="/lessons"
+                  className="font-sans text-[12px] tracking-label uppercase text-graphite/80 border-b border-rule pb-1.5 hover:text-bronze hover:border-bronze transition-colors whitespace-nowrap"
+                >
+                  Explore Private Lessons
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -103,20 +123,23 @@ export default function Home() {
               to="/videos"
               className="font-sans text-[12px] tracking-label uppercase text-charcoal border-b border-bronze pb-1.5 hover:text-bronze transition-colors mt-6 sm:mt-0"
             >
-              All 9 Videos
+              Explore All Performances
             </Link>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10">
             {REEL.map((v, i) => (
-              <Link key={v.youtubeId} to="/videos" className="group block">
+              <Link key={v.youtubeId} to="/videos" state={{ youtubeId: v.youtubeId }} className="group block">
                 <div className="relative aspect-video overflow-hidden bg-ivory-deep mb-5">
                   <YouTubeThumbnail
                     youtubeId={v.youtubeId}
                     alt={v.title}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   />
-                  <div className="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/10 transition-colors" />
+                  <div className="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/15 transition-colors" />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <PlayGlyph className="w-12 h-12 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </div>
                 </div>
                 <p className="font-sans text-[11px] tracking-[0.18em] uppercase text-bronze mb-2">
                   {String(i + 1).padStart(2, '0')} / Watch
@@ -136,7 +159,7 @@ export default function Home() {
       {/* ============================================================ */}
       {/* INTERLUDE — quiet dark band                                   */}
       {/* ============================================================ */}
-      <section className="bg-charcoal text-ivory py-28 md:py-40">
+      <section className="bg-charcoal text-ivory py-20 md:py-28">
         <div className="max-w-4xl mx-auto px-6 lg:px-8 text-center">
           <blockquote>
             <p className="font-display italic text-3xl sm:text-5xl lg:text-[68px] leading-[1.12] text-ivory">
@@ -144,7 +167,7 @@ export default function Home() {
             </p>
             <footer className="mt-12">
               <span className="block h-px w-12 bg-bronze-light mx-auto mb-6" />
-              <span className="font-sans text-[12px] tracking-[0.22em] uppercase text-ivory/60">
+              <span className="font-sans text-[12px] tracking-[0.22em] uppercase text-ivory/80">
                 Chick Corea, to Alexander
               </span>
             </footer>
@@ -161,8 +184,8 @@ export default function Home() {
             <div className="lg:col-span-5">
               <div className="aspect-[4/5] overflow-hidden bg-ivory-deep">
                 <img
-                  src="/alexander-xhoja-recital.jpg"
-                  alt="Alexander Xhoja at the piano"
+                  src="/alexander-xhoja-steinway-warm.jpg"
+                  alt="Alexander Xhoja at the Steinway"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -176,10 +199,10 @@ export default function Home() {
               </h2>
               <div className="h-px w-16 bg-bronze mb-10" />
               <p className="font-serif text-[19px] sm:text-[21px] text-charcoal/85 leading-[1.75] mb-6">
-                Alexander Xhoja fell in love with the piano at five — his father, a music teacher, gave him his first lessons. He learned by ear, went on to Berklee College of Music on a full scholarship, and today performs as a soloist and with his own jazz trio, composes, and teaches across Los Angeles.
+                Alexander Xhoja began playing piano at five, receiving his earliest lessons from his father, a music educator. He went on to study at Berklee College of Music on a full scholarship, earning a Bachelor of Music in Piano Performance. Today he performs as a soloist and with his own jazz trio, composes original music, and teaches privately across Los Angeles as a Steinway Educator.
               </p>
               <p className="font-serif italic text-[18px] text-graphite leading-[1.7] mb-10 max-w-md">
-                His playing moves across classical, jazz, and pop.
+                His playing moves across classical, jazz, Latin jazz, pop, and contemporary music.
               </p>
               <Link
                 to="/bio"
@@ -195,21 +218,27 @@ export default function Home() {
       {/* ============================================================ */}
       {/* LIVE — one quiet line                                         */}
       {/* ============================================================ */}
-      <section className="relative overflow-hidden bg-charcoal py-32 md:py-44">
+      <section className="relative overflow-hidden bg-charcoal py-24 md:py-32">
         <img
-          src="/alexander-xhoja-concert.jpg"
+          src="/alexander-xhoja-concert-blue.jpg"
           alt=""
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-[center_30%] opacity-[0.28]"
+          className="absolute inset-0 w-full h-full object-cover object-[center_25%] opacity-[0.4]"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/80 via-charcoal/55 to-charcoal/85" />
+        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/40 to-charcoal/75" />
         <div className="relative z-10 max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 text-center">
-          <p className="font-sans text-[11px] tracking-label uppercase text-bronze-light mb-10">
+          <p className="font-sans text-[11px] tracking-label uppercase text-bronze-light mb-8">
             Live
           </p>
-          <p className="font-display italic text-[28px] sm:text-[40px] text-ivory leading-snug max-w-2xl mx-auto">
+          <p className="font-display italic text-[28px] sm:text-[40px] text-ivory leading-snug max-w-2xl mx-auto mb-8">
             Concert halls, clubs, and private rooms.
           </p>
+          <Link
+            to="/shows"
+            className="font-sans text-[12px] tracking-label uppercase text-ivory/85 border-b border-bronze-light pb-1.5 hover:text-bronze-light transition-colors"
+          >
+            Explore Performances
+          </Link>
         </div>
       </section>
 
@@ -217,19 +246,37 @@ export default function Home() {
       {/* BOOKING CTA — quiet but confident                             */}
       {/* ============================================================ */}
       <section className="bg-ivory py-24 md:py-32">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8 text-center">
-          <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-6">
-            Bookings
-          </p>
-          <h2 className="font-display text-3xl sm:text-5xl text-charcoal font-light leading-tight mb-8">
-            For recitals, recordings,<br />and collaborations.
-          </h2>
-          <Link
-            to="/contact"
-            className="inline-block font-sans text-[12px] tracking-label uppercase text-charcoal border-b border-bronze pb-1.5 hover:text-bronze transition-colors"
-          >
-            Get in touch
-          </Link>
+        <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-16 sm:gap-10 lg:gap-20 max-w-4xl mx-auto">
+            <div className="text-center sm:text-left">
+              <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-5">
+                Performance &amp; Collaboration
+              </p>
+              <p className="font-serif text-[19px] text-charcoal/85 leading-[1.7] mb-7">
+                For recitals, recordings, live engagements, and artistic collaborations.
+              </p>
+              <Link
+                to="/contact"
+                className="inline-block font-sans text-[12px] tracking-label uppercase text-charcoal border-b border-bronze pb-1.5 hover:text-bronze transition-colors"
+              >
+                Get in Touch
+              </Link>
+            </div>
+            <div className="text-center sm:text-left">
+              <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-5">
+                Private Piano Instruction
+              </p>
+              <p className="font-serif text-[19px] text-charcoal/85 leading-[1.7] mb-7">
+                Personalized in-home piano instruction in Beverly Hills and surrounding Los Angeles communities.
+              </p>
+              <Link
+                to="/lessons"
+                className="inline-block font-sans text-[12px] tracking-label uppercase text-charcoal border-b border-bronze pb-1.5 hover:text-bronze transition-colors"
+              >
+                Explore Private Lessons
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -238,11 +285,11 @@ export default function Home() {
 
 function Credential({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-baseline gap-x-3 gap-y-1 text-center sm:text-left">
-      <span className="font-sans text-[11px] tracking-label uppercase text-bronze whitespace-nowrap">
+    <div className="flex flex-col items-center sm:items-start text-center sm:text-left gap-y-2 max-w-[220px]">
+      <span className="font-sans text-[11px] tracking-label uppercase text-bronze">
         {label}
       </span>
-      <span className="font-display italic text-[17px] sm:text-[19px] text-charcoal">
+      <span className="font-display italic text-[18px] sm:text-[19px] text-charcoal leading-snug">
         {value}
       </span>
     </div>

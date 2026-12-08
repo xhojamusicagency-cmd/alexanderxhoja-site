@@ -1,4 +1,14 @@
+import { Link } from 'react-router-dom';
 import usePageTitle from '../hooks/usePageTitle';
+import { SELECTED_PERFORMANCES } from '../data/performances';
+
+const CREDENTIALS = [
+  { title: 'Steinway Educator', org: 'Steinway Piano Gallery Beverly Hills' },
+  { title: 'Bachelor of Music in Piano Performance', org: 'Berklee College of Music' },
+  { title: 'Full-Scholarship Recipient', org: 'Berklee College of Music' },
+  { title: 'Founder & CEO', org: 'Xhoja Music Agency', href: 'https://xhojamusicagency.com' },
+  { title: 'Most Valuable Player', org: 'Massachusetts Association of Jazz Education' },
+];
 
 export default function Bio() {
   usePageTitle(
@@ -19,8 +29,8 @@ export default function Bio() {
               A pianist<br />telling stories.
             </h1>
             <div className="h-px w-20 bg-bronze mb-10" />
-            <p className="font-serif italic text-[19px] leading-[1.65] text-graphite max-w-md">
-              Pianist, composer, and improviser — Berklee-trained, based in Los Angeles.
+            <p className="font-serif italic text-[20px] sm:text-[22px] leading-[1.6] text-graphite max-w-lg">
+              Pianist, composer, improviser, and Steinway Educator — based in Los Angeles, and a full-scholarship graduate of Berklee College of Music.
             </p>
           </div>
           <div className="lg:col-span-6">
@@ -56,14 +66,14 @@ export default function Bio() {
             </p>
 
             <p className="mt-8">
-              Today he is a Los Angeles&ndash;based pianist, composer, and Steinway Educator. Beyond his own performing, he is the founder and CEO of{' '}
+              Today he is a Los Angeles&ndash;based pianist, composer, and Steinway Educator &mdash; and, beyond his own performing, the founder and CEO of{' '}
               <a
                 href="https://xhojamusicagency.com"
                 className="text-bronze hover:text-bronze-light underline decoration-rule underline-offset-4"
               >
                 Xhoja Music Agency
               </a>
-              , a live music and entertainment agency connecting professional musicians with weddings, corporate events, private celebrations, hospitality establishments, and cultural organizations across Boston and Los Angeles. The agency reflects the same commitment to musical excellence and artistic collaboration that has shaped his own playing &mdash; a way of creating meaningful opportunities for fellow musicians, too.
+              , a live music agency connecting professional musicians with weddings, corporate events, and private celebrations across Boston and Los Angeles.
             </p>
 
             <p className="mt-8">
@@ -114,21 +124,22 @@ export default function Bio() {
       </section>
 
       {/* Selected Performances */}
-      <section className="py-24 md:py-32 bg-ivory-deep">
+      <section id="selected-performances" className="py-24 md:py-32 bg-ivory-deep">
         <div className="max-w-2xl mx-auto px-6 lg:px-8">
           <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-10 text-center">
             Selected Performances
           </p>
-          <ul className="space-y-5 font-serif text-charcoal/85 text-[18px] leading-[1.6]">
-            {[
-              'Harvard Club of Boston',
-              'Regattabar',
-              'Massachusetts State House',
-              'Berklee College of Music 2026 Commencement Concert, Agganis Arena — opening solo pianist',
-            ].map((credit) => (
-              <li key={credit} className="grid grid-cols-[auto_1fr] gap-4 items-baseline">
-                <span className="text-bronze">·</span>
-                <span>{credit}</span>
+          <ul className="divide-y divide-rule border-t border-rule">
+            {SELECTED_PERFORMANCES.map((p) => (
+              <li key={p.venue} className="py-6">
+                <p className="font-display text-[22px] sm:text-[24px] text-charcoal leading-snug">
+                  {p.venue}
+                </p>
+                {p.detail && (
+                  <p className="font-serif italic text-graphite text-[15px] mt-1.5">
+                    {p.detail}
+                  </p>
+                )}
               </li>
             ))}
           </ul>
@@ -136,25 +147,49 @@ export default function Bio() {
       </section>
 
       {/* Credentials */}
-      <section className="py-24 md:py-32 bg-ivory">
+      <section id="credentials" className="py-24 md:py-32 bg-ivory">
         <div className="max-w-2xl mx-auto px-6 lg:px-8">
-          <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-10 text-center">
+          <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-12 text-center">
             Credentials
           </p>
-          <ul className="space-y-5 font-serif text-charcoal/85 text-[18px] leading-[1.6]">
-            {[
-              'Steinway Educator — Steinway Piano Gallery Beverly Hills',
-              'Bachelor of Music, Piano Performance — Berklee College of Music',
-              'Berklee College of Music Full-Scholarship Recipient',
-              'Founder & CEO — Xhoja Music Agency',
-              'Most Valuable Player — Massachusetts Association of Jazz Education',
-            ].map((honor) => (
-              <li key={honor} className="grid grid-cols-[auto_1fr] gap-4 items-baseline">
-                <span className="text-bronze">·</span>
-                <span>{honor}</span>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-9 mb-16">
+            {CREDENTIALS.map((c) => (
+              <li key={c.title} className="border-l-2 border-bronze/30 pl-5">
+                <p className="font-display text-[20px] text-charcoal leading-snug">{c.title}</p>
+                {c.href ? (
+                  <a
+                    href={c.href}
+                    className="font-serif text-bronze hover:text-bronze-light text-[16px] mt-1.5 inline-block underline decoration-rule underline-offset-4"
+                  >
+                    {c.org}
+                  </a>
+                ) : (
+                  <p className="font-serif text-graphite text-[16px] mt-1.5">{c.org}</p>
+                )}
               </li>
             ))}
           </ul>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 pt-10 border-t border-rule">
+            <Link
+              to="/videos"
+              className="font-sans text-[11px] tracking-label uppercase text-charcoal border-b border-bronze pb-1 hover:text-bronze transition-colors"
+            >
+              Watch Performances
+            </Link>
+            <Link
+              to="/lessons"
+              className="font-sans text-[11px] tracking-label uppercase text-charcoal border-b border-bronze pb-1 hover:text-bronze transition-colors"
+            >
+              Explore Private Lessons
+            </Link>
+            <Link
+              to="/contact"
+              className="font-sans text-[11px] tracking-label uppercase text-charcoal border-b border-bronze pb-1 hover:text-bronze transition-colors"
+            >
+              Professional Inquiries
+            </Link>
+          </div>
         </div>
       </section>
     </div>

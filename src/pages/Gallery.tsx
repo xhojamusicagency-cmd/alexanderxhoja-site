@@ -5,16 +5,19 @@ interface Photo {
   alt: string;
   caption?: string;
   wide?: boolean;
+  aspect?: string;
 }
 
+// Five distinct photographs — no two are the same shot. `steinway-warm.jpg`
+// is used on the homepage instead (see Home.tsx), and the hero's own video
+// poster frame is deliberately excluded here rather than double-counted as
+// a gallery photograph.
 const PHOTOS: Photo[] = [
-  { src: '/alexander-xhoja-steinway-warm.jpg', alt: 'Alexander Xhoja at the Steinway under blue stage light', caption: 'At the Steinway', wide: true },
-  { src: '/alexander-xhoja-concert-blue.jpg', alt: 'Alexander Xhoja at the piano under concert lighting', caption: 'On stage' },
-  { src: '/alexander-xhoja-steinway-profile.jpg', alt: 'Alexander Xhoja performing in profile under stage light', caption: 'In concert' },
-  { src: '/alexander-xhoja-concert.jpg', alt: 'Alexander Xhoja performing under concert lighting', caption: 'In performance' },
-  { src: '/alexander-xhoja-recital.jpg', alt: 'Alexander Xhoja in recital', caption: 'Recital' },
-  { src: '/alexander-xhoja.jpg', alt: 'Alexander Xhoja portrait', caption: 'Portrait' },
-  { src: '/hero-piano-poster.jpg', alt: 'Piano detail', caption: 'Hands at work' },
+  { src: '/alexander-xhoja-recital.jpg', alt: 'Alexander Xhoja in recital', caption: 'Live Performance', wide: true, aspect: 'aspect-[3/2]' },
+  { src: '/alexander-xhoja-concert-blue.jpg', alt: 'Alexander Xhoja at the piano under concert lighting', caption: 'On Stage', aspect: 'aspect-[4/5]' },
+  { src: '/alexander-xhoja-steinway-profile.jpg', alt: 'Alexander Xhoja performing in profile under stage light', caption: 'At the Steinway', aspect: 'aspect-[4/5]' },
+  { src: '/alexander-xhoja.jpg', alt: 'Alexander Xhoja portrait', caption: 'Portrait', aspect: 'aspect-[4/5]' },
+  { src: '/alexander-xhoja-concert.jpg', alt: 'Alexander Xhoja performing under concert lighting', caption: 'In Concert', aspect: 'aspect-[4/5]' },
 ];
 
 export default function Gallery() {
@@ -33,15 +36,17 @@ export default function Gallery() {
         <div className="h-px w-20 bg-bronze" />
       </section>
 
-      {/* Editorial photo grid — full-bleed, no shadows */}
+      {/* Editorial photo grid — full-bleed, no shadows. 1 wide + 4 normal
+          divides evenly into two clean rows at the 3-column breakpoint. */}
       <section className="px-6 sm:px-10 lg:px-16 max-w-[1400px] mx-auto py-12 pb-32">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
           {PHOTOS.map((p, i) => (
             <figure key={i} className={p.wide ? 'sm:col-span-2' : ''}>
-              <div className={`overflow-hidden bg-ivory-deep ${p.wide ? 'aspect-[3/2]' : 'aspect-[4/5]'}`}>
+              <div className={`overflow-hidden bg-ivory-deep ${p.aspect || 'aspect-[4/5]'}`}>
                 <img
                   src={p.src}
                   alt={p.alt}
+                  loading={i === 0 ? undefined : 'lazy'}
                   className="w-full h-full object-cover"
                 />
               </div>
