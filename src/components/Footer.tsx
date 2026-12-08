@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Instagram, Youtube, Facebook } from 'lucide-react';
+import { trackConversion } from '../utils/conversions';
 
 export default function Footer() {
   return (
@@ -32,12 +33,12 @@ export default function Footer() {
             <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-5">Connect</p>
             <ul className="space-y-3 font-serif text-charcoal/80 text-[15px]">
               <li>
-                <a href="mailto:pianowithalexander@gmail.com" className="hover:text-bronze transition-colors">
+                <a href="mailto:pianowithalexander@gmail.com" onClick={() => trackConversion('emailClick')} className="hover:text-bronze transition-colors">
                   pianowithalexander@gmail.com
                 </a>
               </li>
               <li>
-                <a href="tel:+18574988487" className="hover:text-bronze transition-colors">
+                <a href="tel:+18574988487" onClick={() => trackConversion('phoneClick')} className="hover:text-bronze transition-colors">
                   (857) 498-8487
                 </a>
               </li>

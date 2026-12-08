@@ -17,7 +17,7 @@ export default function Privacy() {
           Privacy Policy
         </h1>
         <div className="h-px w-20 bg-bronze mb-8" />
-        <p className="font-serif italic text-graphite text-[15px] mb-10">Last updated July 27, 2026</p>
+        <p className="font-serif italic text-graphite text-[15px] mb-10">Last updated December 7, 2026</p>
 
         <p className="font-serif text-[18px] sm:text-[19px] leading-[1.75] text-graphite mb-12">
           This policy explains what information Alexander Xhoja ("I," "me") collects when you visit
@@ -50,19 +50,26 @@ export default function Privacy() {
               <li><span className="text-charcoal">Meta Platforms (Instagram &amp; Facebook)</span> — hosts lead forms when I run ads; details you submit there are also governed by Meta's own Data Policy.</li>
               <li><span className="text-charcoal">Vercel</span> — hosts this website and provides privacy-friendly, aggregate analytics.</li>
               <li><span className="text-charcoal">YouTube / Google</span> — powers the embedded video players on some pages; Google may set cookies once you play a video.</li>
+              <li><span className="text-charcoal">Google Ads</span> — measures whether an ad led to an inquiry, a phone call, or an email, so I can tell which advertising is actually working.</li>
             </ul>
           </Section>
 
           <Section title="Advertising and lead forms">
-            I sometimes run ads on Instagram and Facebook. If you tap one and fill out the lead form, the contact
-            information you provide is sent to me so I can follow up about lessons. That submission is handled under
-            Meta's terms while it is on their platform, and under this policy once it reaches me.
+            I sometimes run ads on Google, Instagram, and Facebook. If you reach this site through a Google ad, a small
+            tag measures whether that visit led to an inquiry, a phone-number click, or an email click — it does not
+            tell me who you are, only that an ad led to that action. If you tap an Instagram or Facebook ad and fill out
+            the lead form there, the contact information you provide is sent to me so I can follow up about lessons.
+            That submission is handled under Meta's terms while it is on their platform, and under this policy once it
+            reaches me.
           </Section>
 
           <Section title="Cookies and analytics">
-            This site does not use advertising or tracking cookies of its own. The analytics I use are aggregate and
-            do not identify you. The only cookies that may be set come from embedded YouTube videos, and only if you
-            choose to play one.
+            This site uses a Google Ads measurement tag to see which ads lead to an inquiry or a phone or email click.
+            It does not use that information to identify you personally, and I do not use it for any purpose beyond
+            measuring my own advertising. You can review or opt out of Google's ad personalization at{' '}
+            <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" className="text-bronze underline decoration-rule underline-offset-4 hover:text-bronze-light">adssettings.google.com</a>.
+            Beyond that, the analytics I use are aggregate and do not identify you. The only other cookies that may be
+            set come from embedded YouTube videos, and only if you choose to play one.
           </Section>
 
           <Section title="Students of all ages">

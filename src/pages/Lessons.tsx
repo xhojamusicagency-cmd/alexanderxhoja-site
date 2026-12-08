@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import usePageTitle from '../hooks/usePageTitle';
 import { submitToWeb3Forms } from '../utils/web3forms';
+import { trackConversion } from '../utils/conversions';
 
 const SMS = 'sms:+18574988487';
 const TEL = 'tel:+18574988487';
@@ -111,6 +112,7 @@ export default function Lessons() {
     if (email) fields.email = email;
     const delivered = await submitToWeb3Forms(fields);
     if (delivered) {
+      trackConversion('lessonInquiry');
       setSentVia('form');
       setStatus('sent');
       return;
@@ -333,14 +335,14 @@ export default function Lessons() {
                 <>
                   <p className="font-sans text-[11px] tracking-label uppercase text-bronze-light mb-4">Got it — talk soon</p>
                   <p className="font-serif italic text-ivory text-[20px] leading-relaxed">
-                    Thank you — I have your request and I'll follow up personally, usually within the hour, to arrange next steps. In a hurry? Text me at <a href={SMS} className="underline decoration-bronze-light underline-offset-4">(857) 498-8487</a>.
+                    Thank you — I have your request and I'll follow up personally, usually within the hour, to arrange next steps. In a hurry? Text me at <a href={SMS} onClick={() => trackConversion('phoneClick')} className="underline decoration-bronze-light underline-offset-4">(857) 498-8487</a>.
                   </p>
                 </>
               ) : (
                 <>
                   <p className="font-sans text-[11px] tracking-label uppercase text-bronze-light mb-4">One last tap — hit send</p>
                   <p className="font-serif italic text-ivory text-[20px] leading-relaxed">
-                    Your note just opened in your email — give it a quick send and I'll text you back, usually within the hour. Rather skip it? Text me directly at <a href={SMS} className="underline decoration-bronze-light underline-offset-4">(857) 498-8487</a>.
+                    Your note just opened in your email — give it a quick send and I'll text you back, usually within the hour. Rather skip it? Text me directly at <a href={SMS} onClick={() => trackConversion('phoneClick')} className="underline decoration-bronze-light underline-offset-4">(857) 498-8487</a>.
                   </p>
                 </>
               )}
@@ -383,7 +385,7 @@ export default function Lessons() {
               </button>
               {status === 'error' && (
                 <p className="font-serif italic text-[15px] text-bronze-light text-center">
-                  Something glitched — just text me directly at <a href={TEL} className="underline">(857) 498-8487</a>.
+                  Something glitched — just text me directly at <a href={TEL} onClick={() => trackConversion('phoneClick')} className="underline">(857) 498-8487</a>.
                 </p>
               )}
             </form>
@@ -392,8 +394,8 @@ export default function Lessons() {
           <div className="mt-12 pt-8 border-t border-ivory/15 text-center">
             <p className="font-sans text-[11px] tracking-label uppercase text-bronze-light mb-5">Or reach me directly</p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
-              <a href={SMS} className="font-sans text-[12px] tracking-label uppercase px-8 py-3.5 border border-ivory/25 text-ivory hover:border-bronze-light hover:text-bronze-light transition-colors">Text (857) 498-8487</a>
-              <a href={TEL} className="font-sans text-[12px] tracking-label uppercase px-8 py-3.5 border border-ivory/25 text-ivory hover:border-bronze-light hover:text-bronze-light transition-colors">Call</a>
+              <a href={SMS} onClick={() => trackConversion('phoneClick')} className="font-sans text-[12px] tracking-label uppercase px-8 py-3.5 border border-ivory/25 text-ivory hover:border-bronze-light hover:text-bronze-light transition-colors">Text (857) 498-8487</a>
+              <a href={TEL} onClick={() => trackConversion('phoneClick')} className="font-sans text-[12px] tracking-label uppercase px-8 py-3.5 border border-ivory/25 text-ivory hover:border-bronze-light hover:text-bronze-light transition-colors">Call</a>
             </div>
           </div>
         </div>

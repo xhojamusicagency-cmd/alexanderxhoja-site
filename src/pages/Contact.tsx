@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import usePageTitle from '../hooks/usePageTitle';
 import { submitToWeb3Forms } from '../utils/web3forms';
+import { trackConversion } from '../utils/conversions';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -145,7 +146,7 @@ export default function Contact() {
 
             {status === 'error' && (
               <p className="text-red-700/80 font-serif italic text-sm mt-2">
-                Something went wrong. Email me directly: <a href="mailto:pianowithalexander@gmail.com" className="text-bronze hover:text-bronze-light underline">pianowithalexander@gmail.com</a>
+                Something went wrong. Email me directly: <a href="mailto:pianowithalexander@gmail.com" onClick={() => trackConversion('emailClick')} className="text-bronze hover:text-bronze-light underline">pianowithalexander@gmail.com</a>
               </p>
             )}
           </form>
@@ -157,12 +158,12 @@ export default function Contact() {
             Or reach out directly
           </p>
           <p className="font-serif text-charcoal text-[20px]">
-            <a href="mailto:pianowithalexander@gmail.com" className="hover:text-bronze transition-colors">
+            <a href="mailto:pianowithalexander@gmail.com" onClick={() => trackConversion('emailClick')} className="hover:text-bronze transition-colors">
               pianowithalexander@gmail.com
             </a>
           </p>
           <p className="font-serif text-charcoal text-[20px] mt-2">
-            <a href="tel:+18574988487" className="hover:text-bronze transition-colors">
+            <a href="tel:+18574988487" onClick={() => trackConversion('phoneClick')} className="hover:text-bronze transition-colors">
               (857) 498-8487
             </a>
           </p>
