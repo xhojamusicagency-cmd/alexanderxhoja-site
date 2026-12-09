@@ -49,10 +49,14 @@ export default function Contact() {
     }
 
     // Fallback: pre-filled mailto draft so an inquiry is never silently lost.
-    setSentVia('mailto');
-    setStatus('sent');
-    window.location.href =
-      `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    try {
+      window.location.href =
+        `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setSentVia('mailto');
+      setStatus('sent');
+    } catch {
+      setStatus('error');
+    }
   }
 
   return (
@@ -93,6 +97,7 @@ export default function Contact() {
               onChange={(e) => setHoneypot(e.target.value)}
               tabIndex={-1}
               autoComplete="off"
+              aria-hidden="true"
               style={{ position: 'absolute', left: '-9999px', opacity: 0, pointerEvents: 'none' }}
             />
 
@@ -101,10 +106,11 @@ export default function Contact() {
             <Field label="Phone (optional)" name="phone" type="tel" />
 
             <div>
-              <label className="block font-sans text-[11px] tracking-label uppercase text-bronze mb-3">
+              <label htmlFor="contact-inquiry_type" className="block font-sans text-[11px] tracking-label uppercase text-bronze mb-3">
                 Inquiry type
               </label>
               <select
+                id="contact-inquiry_type"
                 name="inquiry_type"
                 required
                 defaultValue=""
@@ -124,10 +130,11 @@ export default function Contact() {
             <Field label="Event date (if applicable)" name="event_date" type="date" />
 
             <div>
-              <label className="block font-sans text-[11px] tracking-label uppercase text-bronze mb-3">
+              <label htmlFor="contact-message" className="block font-sans text-[11px] tracking-label uppercase text-bronze mb-3">
                 Message
               </label>
               <textarea
+                id="contact-message"
                 name="message"
                 required
                 rows={5}
@@ -181,10 +188,11 @@ export default function Contact() {
 function Field({ label, name, type = 'text', required = false }: { label: string; name: string; type?: string; required?: boolean }) {
   return (
     <div>
-      <label className="block font-sans text-[11px] tracking-label uppercase text-bronze mb-3">
+      <label htmlFor={`contact-${name}`} className="block font-sans text-[11px] tracking-label uppercase text-bronze mb-3">
         {label}{required && <span className="text-bronze/70 ml-1">*</span>}
       </label>
       <input
+        id={`contact-${name}`}
         name={name}
         type={type}
         required={required}

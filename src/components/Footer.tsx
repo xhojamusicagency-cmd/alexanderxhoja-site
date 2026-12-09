@@ -10,7 +10,7 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <p className="font-display text-2xl font-light tracking-editorial text-charcoal mb-3">Alexander Xhoja</p>
-            <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-5">Pianist · Composer · Bandleader</p>
+            <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-5">Pianist · Composer · Educator · Bandleader</p>
             <p className="font-serif italic text-graphite text-[15px] leading-relaxed max-w-xs">
               Los Angeles · Berklee-trained. Telling stories through the piano.
             </p>
@@ -24,6 +24,7 @@ export default function Footer() {
               <li><Link to="/shows" className="hover:text-bronze transition-colors">Shows</Link></li>
               <li><Link to="/videos" className="hover:text-bronze transition-colors">Videos</Link></li>
               <li><Link to="/gallery" className="hover:text-bronze transition-colors">Gallery</Link></li>
+              <li><Link to="/lessons" className="hover:text-bronze transition-colors">Lessons</Link></li>
               <li><Link to="/contact" className="hover:text-bronze transition-colors">Contact</Link></li>
             </ul>
           </div>

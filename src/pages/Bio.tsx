@@ -35,11 +35,14 @@ export default function Bio() {
           </div>
           <div className="lg:col-span-6">
             <div className="aspect-[4/5] overflow-hidden bg-ivory-deep">
-              <img
-                src="/alexander-xhoja-recital.jpg"
-                alt="Alexander Xhoja performing"
-                className="w-full h-full object-cover"
-              />
+              <picture>
+                <source srcSet="/alexander-xhoja-recital.webp" type="image/webp" />
+                <img
+                  src="/alexander-xhoja-recital.jpg"
+                  alt="Alexander Xhoja performing"
+                  className="w-full h-full object-cover"
+                />
+              </picture>
             </div>
           </div>
         </div>

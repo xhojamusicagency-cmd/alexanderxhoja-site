@@ -11,11 +11,11 @@ type Status = 'idle' | 'sending' | 'sent' | 'error';
 const transformations = [
   {
     who: 'For your child',
-    d: 'The kid who plays at the party — not the one who quit after a year. Lessons built around music they actually love, so practice stops being a fight.',
+    d: 'Lessons built around music they actually enjoy, with technique and theory woven in from the start — so they stay curious and keep progressing.',
   },
   {
     who: 'For you',
-    d: 'Finally sit down and play the piece you have always wanted to. Adult beginners and returners welcome — no judgment, real progress, on your schedule.',
+    d: 'Sit down and finally play the piece you have always wanted to. Adult beginners and returners welcome — no judgment, at your own pace.',
   },
   {
     who: 'For the serious student',
@@ -39,8 +39,8 @@ const areas = ['Beverly Hills', 'Bel-Air', 'Holmby Hills', 'West Hollywood', 'Br
 
 const packages = [
   { label: 'Single lesson', price: '$110', unit: 'per lesson', highlight: false },
-  { label: '2-lesson bundle', price: '$100', unit: 'per lesson', highlight: false },
-  { label: '4-lesson bundle · best value', price: '$90', unit: 'per lesson', highlight: true },
+  { label: '2-lesson bundle', price: '$100', unit: 'per lesson', total: '$200 for 2 lessons', highlight: false },
+  { label: '4-lesson bundle', price: '$90', unit: 'per lesson', total: '$360 for 4 lessons', highlight: true },
 ];
 
 const FAQS = [
@@ -119,10 +119,14 @@ export default function Lessons() {
     }
 
     // Fallback: open a pre-filled draft so a lead is never silently lost.
-    setSentVia('mailto');
-    setStatus('sent');
-    window.location.href =
-      `mailto:pianowithalexander@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    try {
+      window.location.href =
+        `mailto:pianowithalexander@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setSentVia('mailto');
+      setStatus('sent');
+    } catch {
+      setStatus('error');
+    }
   }
 
   return (
@@ -135,7 +139,7 @@ export default function Lessons() {
               Private Piano Studio · Beverly Hills &amp; Los Angeles
             </p>
             <h1 className="font-display text-[48px] sm:text-[68px] leading-[0.98] tracking-[-0.02em] font-light text-charcoal mb-8">
-              Exceptional private piano<br />instruction in Beverly Hills.
+              Private piano<br />instruction in Beverly Hills.
             </h1>
             <div className="h-px w-20 bg-bronze mb-8" />
             <p className="font-serif text-[19px] sm:text-[21px] leading-[1.6] text-graphite max-w-xl mb-10">
@@ -150,12 +154,15 @@ export default function Lessons() {
               </a>
             </div>
             <p className="font-sans text-[13px] tracking-[0.06em] text-graphite/80 mt-6">
-              All ages &amp; levels · in your home, in Beverly Hills and across Los Angeles
+              All ages &amp; levels · in your home
             </p>
           </div>
           <div className="lg:col-span-5">
             <div className="aspect-[4/5] overflow-hidden bg-ivory-deep">
-              <img src="/alexander-xhoja-concert.jpg" alt="Alexander Xhoja performing at a Steinway grand under concert lighting" className="w-full h-full object-cover object-[32%_center]" />
+              <picture>
+                <source srcSet="/alexander-xhoja-concert.webp" type="image/webp" />
+                <img src="/alexander-xhoja-concert.jpg" alt="Alexander Xhoja performing at a Steinway grand under concert lighting" className="w-full h-full object-cover object-[32%_center]" />
+              </picture>
             </div>
           </div>
         </div>
@@ -171,7 +178,7 @@ export default function Lessons() {
             ))}
           </ul>
           <p className="font-serif text-graphite text-[17px] mt-6 max-w-2xl mx-auto">
-            Primarily serving Beverly Hills, Bel Air, Holmby Hills, West Hollywood, Brentwood, Westwood, and Century City, with continued availability for existing students in the San Fernando Valley.
+            In-home lessons across these neighborhoods, with continued availability in the San Fernando Valley for existing students.
           </p>
         </div>
       </section>
@@ -232,7 +239,7 @@ export default function Lessons() {
         <div className="max-w-2xl mx-auto px-6 lg:px-8 text-center">
           <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-6">Steinway Educator</p>
           <h2 className="font-display text-[36px] sm:text-[48px] leading-[1.08] font-light text-charcoal mb-8">
-            Student Recitals at<br />Steinway &amp; Sons Beverly Hills
+            Student Recitals at<br />Steinway Piano Gallery Beverly Hills
           </h2>
           <div className="h-px w-16 bg-bronze mx-auto mb-8" />
           <p className="font-serif text-charcoal/90 text-[19px] sm:text-[20px] leading-[1.75]">
@@ -260,7 +267,7 @@ export default function Lessons() {
       {/* ===================== TRANSFORMATION ===================== */}
       <section className="bg-ivory-deep py-20 md:py-28">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
-          <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-12 text-center">What changes</p>
+          <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-12 text-center">Who This Is For</p>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-10">
             {transformations.map((t) => (
               <div key={t.who}>
@@ -278,7 +285,7 @@ export default function Lessons() {
         <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
           <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-4 text-center">Lessons &amp; rates</p>
           <h2 className="font-display text-[40px] sm:text-[52px] leading-[1.05] font-light text-charcoal mb-12 text-center">
-            Simple rates.<br />Better with a bundle.
+            Private Lessons &amp; Tuition.
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8 max-w-4xl mx-auto">
             {packages.map((p) => (
@@ -289,11 +296,14 @@ export default function Lessons() {
                 <p className="font-sans text-[11px] tracking-label uppercase text-bronze mb-5 min-h-[2.4em] flex items-center justify-center">{p.label}</p>
                 <p className="font-display text-[56px] leading-none text-charcoal">{p.price}</p>
                 <p className="font-serif italic text-graphite text-[15px] mt-3">{p.unit}</p>
+                {p.total && (
+                  <p className="font-serif text-graphite/80 text-[13px] mt-2">{p.total}</p>
+                )}
               </div>
             ))}
           </div>
           <p className="font-serif text-graphite text-[18px] leading-[1.7] mt-10 text-center max-w-xl mx-auto">
-            Every lesson is 60 minutes, one-on-one, in your home. A standing weekly seat is how real progress happens.
+            Every lesson is 60 minutes, one-on-one, in your home.
           </p>
           <div className="text-center mt-10">
             <a href="#book" className="inline-block bg-bronze text-ivory font-sans text-[12px] tracking-label uppercase px-9 py-4 hover:bg-bronze-light transition-colors">
@@ -325,7 +335,7 @@ export default function Lessons() {
             <p className="font-sans text-[11px] tracking-label uppercase text-bronze-light mb-7">Request a Consultation</p>
             <h2 className="font-display text-[40px] sm:text-[52px] leading-[1.05] font-light text-ivory mb-6">Let's begin.</h2>
             <p className="font-serif text-ivory/65 text-[18px] leading-[1.7]">
-              Send this and I'll follow up personally — usually within the hour — to arrange next steps.
+              Send this and I'll follow up personally to arrange next steps.
             </p>
           </div>
 
@@ -335,14 +345,14 @@ export default function Lessons() {
                 <>
                   <p className="font-sans text-[11px] tracking-label uppercase text-bronze-light mb-4">Got it — talk soon</p>
                   <p className="font-serif italic text-ivory text-[20px] leading-relaxed">
-                    Thank you — I have your request and I'll follow up personally, usually within the hour, to arrange next steps. In a hurry? Text me at <a href={SMS} onClick={() => trackConversion('phoneClick')} className="underline decoration-bronze-light underline-offset-4">(857) 498-8487</a>.
+                    Thank you — I have your request and I'll follow up personally to arrange next steps. In a hurry? Text me at <a href={SMS} onClick={() => trackConversion('phoneClick')} className="underline decoration-bronze-light underline-offset-4">(857) 498-8487</a>.
                   </p>
                 </>
               ) : (
                 <>
                   <p className="font-sans text-[11px] tracking-label uppercase text-bronze-light mb-4">One last tap — hit send</p>
                   <p className="font-serif italic text-ivory text-[20px] leading-relaxed">
-                    Your note just opened in your email — give it a quick send and I'll text you back, usually within the hour. Rather skip it? Text me directly at <a href={SMS} onClick={() => trackConversion('phoneClick')} className="underline decoration-bronze-light underline-offset-4">(857) 498-8487</a>.
+                    Your note just opened in your email — give it a quick send and I'll be in touch to arrange next steps. Rather skip it? Text me directly at <a href={SMS} onClick={() => trackConversion('phoneClick')} className="underline decoration-bronze-light underline-offset-4">(857) 498-8487</a>.
                   </p>
                 </>
               )}
@@ -361,15 +371,25 @@ export default function Lessons() {
               <DarkField label="Student or parent name" name="name" required />
               <DarkField label="Phone" name="phone" type="tel" required />
               <DarkField label="Email (optional)" name="email" type="email" />
-              <DarkField label="Student age group (optional)" name="age_group" placeholder="e.g. child, teen, adult" />
-              <DarkField label="Piano experience (optional)" name="experience" placeholder="e.g. beginner, some experience, advanced" />
-              <DarkField label="Neighborhood or preferred lesson location (optional)" name="neighborhood" />
-              <DarkField label="Scheduling preferences (optional)" name="scheduling" placeholder="e.g. weekday evenings, weekends" />
+
               <div>
-                <label className="block font-sans text-[11px] tracking-label uppercase text-bronze-light mb-3">
+                <p className="font-sans text-[11px] tracking-label uppercase text-bronze-light mb-5">
+                  A little more detail (all optional)
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
+                  <DarkField label="Student age group" name="age_group" placeholder="e.g. child, teen, adult" />
+                  <DarkField label="Piano experience" name="experience" placeholder="e.g. beginner, advanced" />
+                  <DarkField label="Neighborhood" name="neighborhood" />
+                  <DarkField label="Scheduling preferences" name="scheduling" placeholder="e.g. weekday evenings" />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="lessons-goals" className="block font-sans text-[11px] tracking-label uppercase text-bronze-light mb-3">
                   Musical goals (optional)
                 </label>
                 <textarea
+                  id="lessons-goals"
                   name="goals"
                   rows={3}
                   placeholder="What you'd like to work toward, or anything else I should know."
@@ -407,10 +427,11 @@ export default function Lessons() {
 function DarkField({ label, name, type = 'text', required = false, placeholder }: { label: string; name: string; type?: string; required?: boolean; placeholder?: string }) {
   return (
     <div>
-      <label className="block font-sans text-[11px] tracking-label uppercase text-bronze-light mb-3">
+      <label htmlFor={`lessons-${name}`} className="block font-sans text-[11px] tracking-label uppercase text-bronze-light mb-3">
         {label}{required && <span className="text-bronze-light/70 ml-1">*</span>}
       </label>
       <input
+        id={`lessons-${name}`}
         name={name}
         type={type}
         required={required}

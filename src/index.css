@@ -1,6 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
-
+/* Fonts are loaded via preconnected <link> tags in index.html, not @import
+   here — @import serializes the fetch behind this whole stylesheet, which
+   was measurably delaying LCP. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -19,8 +19,10 @@ h1, h2, h3, h4, h5, h6 {
   font-family: 'Cormorant Garamond', serif;
 }
 
-.fade-in {
-  animation: fadeIn 0.6s ease-in-out;
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    animation: fadeIn 0.6s ease-in-out;
+  }
 }
 
 @keyframes fadeIn {

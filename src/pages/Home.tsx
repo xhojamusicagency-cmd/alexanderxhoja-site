@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import usePageTitle from '../hooks/usePageTitle';
 import YouTubeThumbnail from '../components/YouTubeThumbnail';
@@ -28,6 +29,15 @@ export default function Home() {
     'Alexander Xhoja — Los Angeles pianist, composer, and bandleader, and founder of Xhoja Music Agency. A Steinway Educator and full-scholarship graduate of Berklee College of Music, performing and teaching private piano in Beverly Hills and across Los Angeles.'
   );
 
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [reduceMotion] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+
+  useEffect(() => {
+    if (!reduceMotion) videoRef.current?.play();
+  }, [reduceMotion]);
+
   return (
     <div className="bg-ivory text-charcoal">
       {/* ============================================================ */}
@@ -35,9 +45,10 @@ export default function Home() {
       {/* ============================================================ */}
       <section className="relative h-[88vh] min-h-[640px] max-h-[920px] overflow-hidden">
         <video
-          autoPlay
+          ref={videoRef}
+          autoPlay={!reduceMotion}
           muted
-          loop
+          loop={!reduceMotion}
           playsInline
           poster="/hero-piano-poster.jpg"
           className="absolute inset-0 w-full h-full object-cover"
@@ -183,11 +194,14 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
             <div className="lg:col-span-5">
               <div className="aspect-[4/5] overflow-hidden bg-ivory-deep">
-                <img
-                  src="/alexander-xhoja-steinway-warm.jpg"
-                  alt="Alexander Xhoja at the Steinway"
-                  className="w-full h-full object-cover"
-                />
+                <picture>
+                  <source srcSet="/alexander-xhoja-steinway-warm.webp" type="image/webp" />
+                  <img
+                    src="/alexander-xhoja-steinway-warm.jpg"
+                    alt="Alexander Xhoja at the Steinway"
+                    className="w-full h-full object-cover"
+                  />
+                </picture>
               </div>
             </div>
             <div className="lg:col-span-7">
@@ -219,12 +233,15 @@ export default function Home() {
       {/* LIVE — one quiet line                                         */}
       {/* ============================================================ */}
       <section className="relative overflow-hidden bg-charcoal py-24 md:py-32">
-        <img
+        <picture>
+          <source srcSet="/alexander-xhoja-concert-blue.webp" type="image/webp" />
+          <img
           src="/alexander-xhoja-concert-blue.jpg"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover object-[center_25%] opacity-[0.4]"
-        />
+          />
+        </picture>
         <div className="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/40 to-charcoal/75" />
         <div className="relative z-10 max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 text-center">
           <p className="font-sans text-[11px] tracking-label uppercase text-bronze-light mb-8">

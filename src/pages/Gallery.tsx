@@ -43,12 +43,15 @@ export default function Gallery() {
           {PHOTOS.map((p, i) => (
             <figure key={i} className={p.wide ? 'sm:col-span-2' : ''}>
               <div className={`overflow-hidden bg-ivory-deep ${p.aspect || 'aspect-[4/5]'}`}>
-                <img
-                  src={p.src}
-                  alt={p.alt}
-                  loading={i === 0 ? undefined : 'lazy'}
-                  className="w-full h-full object-cover"
-                />
+                <picture>
+                  <source srcSet={p.src.replace('.jpg', '.webp')} type="image/webp" />
+                  <img
+                    src={p.src}
+                    alt={p.alt}
+                    loading={i === 0 ? undefined : 'lazy'}
+                    className="w-full h-full object-cover"
+                  />
+                </picture>
               </div>
               {p.caption && (
                 <figcaption className="mt-4 font-sans text-[11px] tracking-[0.18em] uppercase text-bronze">
