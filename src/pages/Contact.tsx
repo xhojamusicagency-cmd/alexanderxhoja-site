@@ -43,6 +43,7 @@ export default function Contact() {
     if (email) fields.email = email;
     const delivered = await submitToWeb3Forms(fields);
     if (delivered) {
+      trackConversion('professionalInquiry');
       setSentVia('form');
       setStatus('sent');
       return;

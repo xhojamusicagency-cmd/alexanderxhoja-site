@@ -8,19 +8,20 @@ interface Show {
   detail?: string;
 }
 
-// Newest -> oldest. Venues on the Berklee campus are implicitly Boston, MA;
-// "NYC" standardized to "New York, NY" for consistency with the other entries.
+// Newest -> oldest. Geographic details here are exactly as originally
+// recorded — do not add cities/states beyond what's confirmed (see
+// LA Piano Income/Personal Website — Branding Decisions note).
 const PAST_SHOWS: Show[] = [
   { date: 'June 15, 2025', venue: 'Grace by Nia', detail: '12 pm' },
-  { date: 'October 3, 2024', venue: 'The Lee and Alma Berk Recital Hall', city: 'Boston, MA', detail: '7 pm' },
+  { date: 'October 3, 2024', venue: 'The Lee and Alma Berk Recital Hall', detail: '7 pm' },
   { date: 'September 22, 2024', venue: 'The Allen Center for the Arts', detail: '3 pm' },
-  { date: 'August 5, 2024', venue: 'The Lee and Alma Berk Recital Hall', city: 'Boston, MA', detail: '7 pm' },
-  { date: 'April 26, 2024', venue: 'Berklee College of Music, Colvin Hall', city: 'Boston, MA' },
-  { date: 'February 28, 2024', venue: 'Keys Fest — David Friend Recital Hall', city: 'Boston, MA' },
+  { date: 'August 5, 2024', venue: 'The Lee and Alma Berk Recital Hall', detail: '7 pm' },
+  { date: 'April 26, 2024', venue: 'Berklee College of Music, Colvin Hall' },
+  { date: 'February 28, 2024', venue: 'Keys Fest — David Friend Recital Hall' },
   { date: 'December 12, 2023', venue: 'Wellesley Village Church', city: 'Wellesley, MA' },
   { date: 'December 10, 2023', venue: 'Wellesley Public Library', city: 'Wellesley, MA' },
-  { date: 'June 2, 2023', venue: 'Hunneman Hall', city: 'Boston, MA' },
-  { date: 'February 19, 2023', venue: 'The New School', city: 'New York, NY' },
+  { date: 'June 2, 2023', venue: 'Hunneman Hall', city: 'Boston' },
+  { date: 'February 19, 2023', venue: 'The New School', city: 'NYC' },
 ];
 
 const UPCOMING_SHOWS: Show[] = [];
